@@ -207,15 +207,19 @@ const msiziAllowed = (u) => {
   return !!msiziOwnerId && u.id === msiziOwnerId;
 };
 
-/* Msizi's text answers are for everyone (VUKA_MSIZI_PUBLIC=0 takes them back
-   to the owner only). Its voice — listening and speaking — stays with the
-   owner while it is still being worked on. */
+/* Msizi is for everyone, text and voice (opened to all 2026-11-29).
+   Kill switches, no deploy needed: VUKA_MSIZI_PUBLIC=0 takes all of Msizi
+   back to the owner; VUKA_MSIZI_VOICE_PUBLIC=0 takes only the voice back.
+   The natural voice and the transcriber keep their own daily caps; past them
+   the phone's own voice reads, and the person is asked to type. */
 const MSIZI_PUBLIC = process.env.VUKA_MSIZI_PUBLIC !== '0';
+const MSIZI_VOICE_PUBLIC = MSIZI_PUBLIC && process.env.VUKA_MSIZI_VOICE_PUBLIC !== '0';
 const msiziTextAllowed = (u) => !!u && (MSIZI_PUBLIC || msiziAllowed(u));
+const msiziVoiceAllowed = (u) => !!u && (MSIZI_VOICE_PUBLIC || msiziAllowed(u));
 
 const userOut = (u) => ({
   id: u.id, role: u.role, name: u.name, phone: u.phone, email: u.email ?? null,
-  features: { msizi: msiziTextAllowed(u), msiziVoice: msiziAllowed(u), owner: msiziAllowed(u) },
+  features: { msizi: msiziTextAllowed(u), msiziVoice: msiziVoiceAllowed(u), owner: msiziAllowed(u) },
 });
 function profileOut(p, verified) {
   if (!p) return null;
@@ -2420,11 +2424,11 @@ async function requireMsiziText(req, res, next) {
   } catch (e) { next(e); }
 }
 
-/** Msizi's voice (listening and speaking): the owner only, while it is being worked on. */
+/** Msizi's voice (listening and speaking): everyone, unless VUKA_MSIZI_VOICE_PUBLIC=0. */
 async function requireMsizi(req, res, next) {
   try {
     const u = await userById(req.user.id);
-    if (!msiziAllowed(u)) return res.status(403).json({ error: 'Msizi is not available yet.', reason: 'msizi_off' });
+    if (!msiziVoiceAllowed(u)) return res.status(403).json({ error: 'Msizi is not available yet.', reason: 'msizi_off' });
     next();
   } catch (e) { next(e); }
 }
@@ -3727,7 +3731,7 @@ app.get('/api/users/search', requireAuth, asyncH(async (req, res) => {
     orderParams.push(`${lit}%`, `% ${lit}%`);
   }
   const rows = await all(
-    `SELECT u.id, u.name, u.role, p.location, p.id_verified, p.color,
+    `SELECT u.id, u.name, u.role, p.location, u.id_verified, p.color,
             CASE WHEN f.follower_id IS NULL THEN 0 ELSE 1 END AS following
        FROM users u
        LEFT JOIN worker_profiles p ON p.user_id = u.id

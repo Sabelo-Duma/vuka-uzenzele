@@ -491,9 +491,10 @@ export const msiziAf: MsiziLang = {
       asks: ['Hoe verifieer ek my ID?', 'Wat beteken die geverifieer-merk?', 'Hoekom moet ek my identiteit verifieer?', 'Hoe word ek verified?'],
       keywords: ['id', 'identiteit', 'verifieer', 'geverifieer', 'verifikasie', 'merk', 'sa id', 'dokument'],
       body:
-        'Jy kan jou Suid-Afrikaanse ID-nommer indien om geverifieer te word. Sodra ’n mens dit nagegaan het, verskyn ’n geverifieer-merk op jou profiel en verdien jy die ID Geverifieer-kenteken.\n'
-        + 'Dit is opsioneel, en jy kan Vuka daarsonder gebruik. Dit is die moeite werd: ’n werkgewer wat tussen twee aansoekers kies, sal die geverifieerde een neem, en ’n werker wat besluit of hy na ’n adres toe gaan loop, sal heel anders voel oor ’n geverifieerde werkgewer.\n'
-        + 'Jou ID-nommer is geïnkripteer en word nie aan ander gebruikers gewys nie. Wat hulle sien, is die geverifieer-merk, nie die nommer nie.',
+        "Om jou ID te verifieer neem omtrent twee minute, op jou foon. Gaan na Ek, dan Identiteit, en volg die stappe: ’n foto van die voorkant van jou ID-kaart, ’n foto van die agterkant, ’n selfie, en ’n tweede selfie waarin jy doen wat die skerm vra, soos opkyk of glimlag. As die strepieskode agterop nie gelees kan word nie, tik jy net jou ID-nommer in.\n"
+        + "’n Persoon by Vuka vergelyk dan jou selfies met jou kaart. Wanneer hulle dit goedkeur, verskyn ’n geverifieer-merk op jou profiel en verdien jy die ID Geverifieer-kenteken. As iets nie duidelik was nie, word jy gesê hoekom en kan jy weer probeer. Binnelandse Sake word nog nie nagegaan nie.\n"
+        + "Dit is opsioneel, en jy kan Vuka daarsonder gebruik. Dit is die moeite werd: ’n werkgewer wat tussen twee aansoekers kies, sal die geverifieerde een neem, en ’n werker wat besluit of hy na ’n adres gaan stap, sal heel anders voel oor ’n geverifieerde werkgewer.\n"
+        + "Jou ID-nommer is geënkripteer en word nie aan ander gebruikers gewys nie. Jou foto’s word uitgevee sodra die kontrole klaar is.",
     },
     'what-data': {
       title: 'Wat Vuka van jou weet',

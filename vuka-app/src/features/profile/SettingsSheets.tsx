@@ -146,12 +146,10 @@ export function IdentitySheet({ verified, onClose }: { verified: boolean; onClos
   const t = useT();
   const [submission, setSubmission] = useState<IdVerification | null>(null);
   const [loading, setLoading] = useState(true);
-  const [fullName, setFullName] = useState('');
-  const [idNumber, setIdNumber] = useState('');
-  const [busy, setBusy] = useState(false);
-  /* Scanning the card is the way in; typing the number is the fallback. */
+  /* Photos are the only way in. Typing just the number was removed on
+     2026-11-29: with no photos, the reviewer has nothing to compare, and a
+     number that fails to scan is typed inside the photo flow instead. */
   const [scanning, setScanning] = useState(false);
-  const [typing, setTyping] = useState(false);
 
   const reload = () => api.getIdVerification().then(setSubmission).catch(() => { /* keep what we had */ });
 
@@ -163,20 +161,6 @@ export function IdentitySheet({ verified, onClose }: { verified: boolean; onClos
       .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
   }, []);
-
-  const submit = async () => {
-    if (fullName.trim().length < 3) return toast(t('profile.id.nameRequired'));
-    if (idNumber.replace(/\D/g, '').length !== 13) return toast(t('profile.id.numberLength'));
-    setBusy(true);
-    try {
-      setSubmission(await api.submitIdVerification(fullName.trim(), idNumber.replace(/\D/g, '')));
-      toast(t('profile.id.submittedToast'));
-    } catch (e) {
-      toast((e as Error).message);
-    } finally {
-      setBusy(false);
-    }
-  };
 
   const status = verified ? 'verified' : submission?.status ?? 'none';
 
@@ -223,7 +207,7 @@ export function IdentitySheet({ verified, onClose }: { verified: boolean; onClos
 
           {loading ? (
             <div className="flex flex-col gap-3 mt-4" aria-busy="true"><Skeleton className="h-11 w-full" /><Skeleton className="h-11 w-full" /></div>
-          ) : !typing ? (
+          ) : (
             <>
               <div className="flex gap-2.5 items-start bg-surface-2 rounded-xl px-3.5 py-3 mt-4 mb-4">
                 <span className="text-ink shrink-0"><Icon name="camera" size={16} /></span>
@@ -232,35 +216,6 @@ export function IdentitySheet({ verified, onClose }: { verified: boolean; onClos
                 </span>
               </div>
               <Button block icon="camera" onClick={() => setScanning(true)}>{t('profile.id.scanCard')}</Button>
-              <button onClick={() => setTyping(true)} className="w-full text-center text-small text-dim font-bold mt-3 min-h-[44px] hover:text-ink">
-                {t('profile.id.typeInstead')}
-              </button>
-            </>
-          ) : (
-            <>
-              <div className="mt-4 mb-3">
-                <Label>{t('profile.id.fullNameLabel')}</Label>
-                <input className={field} value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder={t('profile.id.fullNamePlaceholder')} aria-label={t('profile.id.fullNameAria')} />
-              </div>
-              <div className="mb-3">
-                <Label>{t('auth.idNumber')}</Label>
-                <input
-                  className={field}
-                  inputMode="numeric"
-                  maxLength={13}
-                  value={idNumber}
-                  onChange={(e) => setIdNumber(e.target.value.replace(/\D/g, ''))}
-                  placeholder={t('profile.id.digits')}
-                  aria-label={t('profile.id.numberAria')}
-                />
-                <p className="text-micro text-dim mt-1.5">{t('profile.id.typedNote')}</p>
-              </div>
-              <div className="flex gap-2.5 items-start bg-info-soft rounded-xl px-3.5 py-3 mb-4">
-                <span className="text-info shrink-0"><Icon name="shield" size={16} /></span>
-                <span className="text-small text-ink leading-snug">{t('profile.id.private')}</span>
-              </div>
-              <Button block disabled={busy} onClick={submit}>{busy ? t('profile.id.submitting') : t('profile.id.submit')}</Button>
-              <button onClick={() => setTyping(false)} className="w-full text-center text-small text-dim font-bold mt-3 min-h-[44px] hover:text-ink">{t('profile.id.scanInstead')}</button>
             </>
           )}
         </>

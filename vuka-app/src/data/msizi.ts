@@ -708,12 +708,13 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
   {
     id: 'id-verification',
     title: 'ID verification',
-    asks: ['How do I verify my ID?', 'What does the verified tick mean?', 'Why should I verify my identity?'],
-    keywords: ['id', 'identity', 'verify', 'verified', 'tick', 'green', 'sa id', 'document'],
+    asks: ['How do I verify my ID?', 'What does the verified tick mean?', 'Why should I verify my identity?', 'Who checks my selfies?', 'My ID barcode will not scan'],
+    keywords: ['id', 'identity', 'verify', 'verified', 'tick', 'green', 'sa id', 'document', 'selfie', 'selfies', 'barcode', 'photo of my id'],
     body:
-      'You can submit your South African ID number to be verified. Once a person has checked it, a verified mark appears on your profile and you earn the ID Verified badge.\n'
+      'Verifying your ID takes about two minutes, on your phone. Go to Me, then Identity, and follow the steps: a photo of the front of your ID card, a photo of the back, a selfie, and a second selfie doing what the screen asks, like looking up or smiling. If the barcode on the back cannot be read, you just type your ID number.\n'
+      + 'A person at Vuka then compares your selfies with your card. When they approve it, a verified mark appears on your profile and you earn the ID Verified badge. If something was not clear, you are told why and can try again. Home Affairs is not checked yet.\n'
       + 'It is optional, and you can use Vuka without it. It is worth doing: an employer choosing between two applicants will take the verified one, and a worker deciding whether to walk to an address will feel very differently about a verified employer.\n'
-      + 'Your ID number is encrypted and is not shown to other users. What they see is the verified mark, not the number.',
+      + 'Your ID number is encrypted and is not shown to other users. Your photos are deleted as soon as the check is done.',
     next: ['what-data', 'badges'],
   },
   {

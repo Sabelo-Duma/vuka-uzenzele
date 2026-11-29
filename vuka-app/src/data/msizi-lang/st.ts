@@ -491,9 +491,10 @@ export const msiziSt: MsiziLang = {
       asks: ['Ke netefatsa ID ya ka jwang?', 'Letshwao la netefatso le bolela eng?', 'Hobaneng ke lokela ho netefatsa boitsebiso ba ka?'],
       keywords: ['id', 'boitsebiso', 'netefatsa', 'letshwao', 'sa id', 'tokomane'],
       body:
-        'O ka romela nomoro ya hao ya ID ya Afrika Borwa hore e netefatswe. Ha motho a se a e hlahlobile, letshwao la netefatso le hlaha profaeleng ya hao mme o fumana beche ya ID e Netefaditswe.\n'
-        + 'Ha ho qobellwe, mme o ka sebedisa Vuka ntle le yona. Ho bohlokwa ho e etsa: mohiri ya kgethang pakeng tsa bakopi ba babedi o tla nka ya netefaditsweng, mme mosebeletsi ya nahanang hore na a ye atereseng o tla ikutlwa a fapane haholo ka mohiri ya netefaditsweng.\n'
-        + 'Nomoro ya hao ya ID e patilwe ka khoutu mme ha e bontshwe basebedisi ba bang. Seo ba se bonang ke letshwao la netefatso, eseng nomoro.',
+        "Ho netefatsa ID ya hao ho nka metsotso e ka bang mmedi, mohaleng wa hao. Eya ho Nna, ebe Boitsebiso, mme o latele mehato: foto ya ka pele ho karete ya hao ya ID, foto ya ka morao, selfie, le selfie ya bobedi o etsa seo skrine se o kopang sona, jwalo ka ho sheba hodimo kapa ho bososela. Haeba barcode e ka morao e sa balehe, o ngola feela nomoro ya hao ya ID.\n"
+        + "Motho wa Vuka o ntano bapisa di-selfie tsa hao le karete ya hao. Ha a e amohela, letshwao la netefatso le hlaha profaeleng ya hao mme o fumana beche ya ID e Netefaditsweng. Haeba ho na le ho neng ho sa hlaka, o a bolellwa hore hobaneng mme o ka leka hape. Lefapha la Ditaba tsa Lehae ha le so hlahlojwe.\n"
+        + "Ha ho qobellwe, mme o ka sebedisa Vuka ntle le yona. Ho bohlokwa ho e etsa: mohiri ya kgethang pakeng tsa bakopi ba babedi o tla nka ya netefaditsweng, mme mosebetsi ya etsang qeto ya ho tsamaya ho ya atereseng o tla ikutlwa ka tsela e fapaneng haholo ka mohiri ya netefaditsweng.\n"
+        + "Nomoro ya hao ya ID e patilwe ka khoutu mme ha e bontshwe basebedisi ba bang. Difoto tsa hao di a hlakolwa hang ha tlhahlobo e phethehile.",
     },
     'what-data': {
       title: 'Seo Vuka e se tsebang ka wena',
