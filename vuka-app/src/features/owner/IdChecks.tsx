@@ -73,11 +73,13 @@ function Check({ c, mine, onDecided }: { c: OwnerIdCheck; mine: boolean; onDecid
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
-  const decide = async (approve: boolean) => {
+  const noPhotos = c.documents.length === 0;
+
+  const decide = async (approve: boolean, given?: string) => {
     setBusy(true);
     setError('');
     try {
-      await api.ownerIdDecide(c.id, approve, approve ? undefined : (own.trim() || (reason ? t(reason) : undefined)));
+      await api.ownerIdDecide(c.id, approve, approve ? undefined : (given ?? (own.trim() || (reason ? t(reason) : undefined))));
       onDecided(c.id, approve);
     } catch (e) {
       setError((e as Error).message);
@@ -119,16 +121,28 @@ function Check({ c, mine, onDecided }: { c: OwnerIdCheck; mine: boolean; onDecid
         </p>
       )}
 
-      <div className="mt-3 grid grid-cols-2 gap-2.5">
-        {PHOTOS.map((p) => (
-          <Photo key={p.kind} id={c.id} kind={p.kind} label={p.label} sent={c.documents.includes(p.kind)} onOpen={setZoom} />
-        ))}
-      </div>
-      <p className="m-0 mt-2 text-micro text-faint">{t('owner.ids.tapToEnlarge')} {t('owner.ids.homeAffairs')}</p>
+      {noPhotos ? (
+        <p className="m-0 mt-3 flex gap-2 items-start rounded-xl bg-surface-2 px-3 py-2.5 text-small text-ink leading-snug">
+          <Icon name="image" size={16} /><span>{t('owner.ids.noPhotos')}</span>
+        </p>
+      ) : (
+        <>
+          <div className="mt-3 grid grid-cols-2 gap-2.5">
+            {PHOTOS.map((p) => (
+              <Photo key={p.kind} id={c.id} kind={p.kind} label={p.label} sent={c.documents.includes(p.kind)} onOpen={setZoom} />
+            ))}
+          </div>
+          <p className="m-0 mt-2 text-micro text-faint">{t('owner.ids.tapToEnlarge')} {t('owner.ids.homeAffairs')}</p>
+        </>
+      )}
 
       {error && <p role="alert" className="m-0 mt-3 text-small text-danger">{error}</p>}
 
-      {rejecting ? (
+      {/* Typed only, no photos: nothing to compare, so the one thing to do is
+          ask for photos. They are told why and can start again. */}
+      {noPhotos ? (
+        <Button block className="mt-3" icon="camera" disabled={busy} onClick={() => decide(false, t('owner.ids.reason.photos'))}>{t('owner.ids.askPhotos')}</Button>
+      ) : rejecting ? (
         <div className="mt-3 flex flex-col gap-2">
           <p className="m-0 text-small font-bold text-ink">{t('owner.ids.reasonTitle')}</p>
           {REASONS.map((r) => (

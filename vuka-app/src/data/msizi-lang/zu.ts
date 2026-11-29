@@ -515,9 +515,10 @@ export const msiziZu: MsiziLang = {
       asks: ['Ngiwuqinisekisa kanjani umazisi wami?', 'Luthini uphawu lokuqinisekisiwe?', 'Kungani kufanele ngiqinisekise ubunikazi bami?', 'Ngiyi-verify kanjani i-ID yami?'],
       keywords: ['umazisi', 'ubunikazi', 'qinisekisa', 'uqinisekisiwe', 'uphawu', 'luhlaza', 'sa id', 'incwadi kamazisi'],
       body:
-        'Ungathumela inombolo yakho yomazisi waseNingizimu Afrika ukuze iqinisekiswe. Uma umuntu eseyihlolile, uphawu lokuqinisekisiwe luvela kuphrofayela yakho futhi uthola ibheji elithi Umazisi Uqinisekisiwe.\n'
-        + 'Akuphoqelekile, futhi ungayisebenzisa i-Vuka ngaphandle kwakho. Kufanelekile ukukwenza: umqashi okhetha phakathi kwabafakizicelo ababili uzothatha oqinisekisiwe, futhi isisebenzi esinquma ukuthi sizohamba siye ekhelini sizozizwa ngendlela ehluke kakhulu ngomqashi oqinisekisiwe.\n'
-        + 'Inombolo yakho yomazisi ifihlwe ngekhodi futhi ayikhonjiswa kwabanye abasebenzisi. Abakubonayo wuphawu lokuqinisekisiwe, hhayi inombolo.',
+        "Ukuqinisekisa umazisi wakho kuthatha cishe imizuzu emibili, ocingweni lwakho. Iya kokuthi Mina, bese kuthi Ubunikazi, ulandele izinyathelo: isithombe sengaphambili lekhadi lakho likamazisi, isithombe sengemuva, i-selfie, ne-selfie yesibili wenza lokho isikrini esikucelayo, njengokubheka phezulu noma ukumamatheka. Uma ibhakhodi engemuva ingafundeki, umane ubhale inombolo kamazisi wakho.\n"
+        + "Umuntu wase-Vuka ube eseqhathanisa ama-selfie akho nekhadi lakho. Uma ekuvuma, uphawu lokuqinisekisiwe luvela kuphrofayela yakho futhi uthola ibheji elithi Umazisi Uqinisekisiwe. Uma kukhona obekungacacile, uyatshelwa ukuthi kungani futhi ungazama futhi. Ezasekhaya azikahlolwa okwamanje.\n"
+        + "Akuphoqelekile, futhi ungayisebenzisa i-Vuka ngaphandle kwakho. Kufanelekile ukukwenza: umqashi okhetha phakathi kwabafakizicelo ababili uzothatha oqinisekisiwe, futhi isisebenzi esinquma ukuthi sizohamba siye ekhelini sizozizwa ngendlela ehluke kakhulu ngomqashi oqinisekisiwe.\n"
+        + "Inombolo yakho yomazisi ifihlwe ngekhodi futhi ayikhonjiswa kwabanye abasebenzisi. Izithombe zakho zisuswa ngokushesha uma ukuhlola sekuphelile.",
     },
     'what-data': {
       title: 'Lokho i-Vuka ekwaziyo ngawe',

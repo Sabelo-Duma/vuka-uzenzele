@@ -499,9 +499,10 @@ export const msiziXh: MsiziLang = {
       asks: ['Ndisiqinisekisa njani isazisi sam?', 'Luthetha ukuthini uphawu lokuqinisekiswa?', 'Kutheni kufuneka ndiqinisekise ubuni bam?'],
       keywords: ['isazisi', 'ubuni', 'qinisekisa', 'uphawu', 'sa id', 'id'],
       body:
-        'Ungafaka inombolo yesazisi sakho saseMzantsi Afrika ukuze uqinisekiswe. Xa umntu esihlolile, uphawu lokuqinisekiswa luvela kwiprofayile yakho kwaye ufumana ibheji ethi Isazisi Siqinisekisiwe.\n'
-        + 'Akunyanzelekanga, kwaye ungayisebenzisa iVuka ngaphandle kwako. Kufanelekile ukukwenza: umqeshi okhetha phakathi kwabafaki-zicelo ababini uya kuthatha oqinisekisiweyo, kwaye umsebenzi ogqiba ukuba angahamba na aye kwidilesi uya kuziva ngendlela eyahluke kakhulu ngomqeshi oqinisekisiweyo.\n'
-        + 'Inombolo yesazisi sakho ifihlwe ngekhowudi kwaye ayiboniswa kwabanye abasebenzisi. Abakubonayo luphawu lokuqinisekiswa, hayi inombolo.',
+        "Ukuqinisekisa isazisi sakho kuthatha malunga nemizuzu emibini, kwifowuni yakho. Yiya ku-Mna, emva koko Ubuni, ulandele amanyathelo: ifoto yomphambili wekhadi lakho lesazisi, ifoto yomva, i-selfie, kunye ne-selfie yesibini wenza oko isikrini sikucela kona, njengokujonga phezulu okanye ukuncuma. Ukuba ibhakhowudi esemva ayifundeki, ubhala nje inombolo yesazisi sakho.\n"
+        + "Umntu waseVuka emva koko uthelekisa ii-selfie zakho nekhadi lakho. Xa ekuvuma, uphawu lokuqinisekiswa luvela kwiprofayile yakho kwaye ufumana ibheji ethi Isazisi Siqinisekisiwe. Ukuba kukho into ebingacacanga, uyaxelelwa ukuba kutheni kwaye ungazama kwakhona. Imicimbi yeKhaya ayikajongwa okwangoku.\n"
+        + "Akunyanzelekanga, kwaye ungayisebenzisa iVuka ngaphandle kwako. Kufanelekile ukukwenza: umqeshi okhetha phakathi kwabafaki-zicelo ababini uza kuthatha oqinisekisiweyo, kwaye umsebenzi ogqiba ukuba uza kuhamba aye kwidilesi uza kuziva ngendlela eyahluke kakhulu ngomqeshi oqinisekisiweyo.\n"
+        + "Inombolo yesazisi sakho ifihliwe ngekhowudi kwaye ayiboniswa kwabanye abasebenzisi. Iifoto zakho ziyacinywa kwangoko xa ukujongwa kugqityiwe.",
     },
     'what-data': {
       title: 'Oko iVuka ikwaziyo ngawe',

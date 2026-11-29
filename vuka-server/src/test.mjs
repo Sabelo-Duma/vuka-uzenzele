@@ -742,14 +742,14 @@ async function run() {
     }
 
     ok((await api('POST', '/assistant/ask', { body: { question: 'hi' } })).status === 401, 'assistant requires auth');
-    // Text answers for everyone; the voice stays with the owner.
+    // Msizi, text and voice, for everyone.
     ok(wReg.json.user?.features?.msizi === true && wReg.json.user?.features?.msiziVoice === true, 'the owner account has Msizi and its voice');
     const otherMe = (await api('GET', '/auth/me', { token: eTok })).json?.user?.features;
-    ok(otherMe?.msizi === true && otherMe?.msiziVoice === false, 'every other account has text Msizi, without the voice');
+    ok(otherMe?.msizi === true && otherMe?.msiziVoice === true && otherMe?.owner === false, 'every other account has Msizi with its voice, but not the owner pages');
     const forOthers = await api('POST', '/assistant/ask', { token: eTok, body: { question: 'how do I post a job?' } });
     ok(forOthers.status !== 403, 'and the server lets them ask', String(forOthers.status));
-    ok((await api('POST', '/assistant/voice/check', { token: eTok, body: { texts: ['Hello.'] } })).status === 403, 'voice is owner-only');
-    ok((await api('POST', '/assistant/voice', { token: eTok, body: { text: 'Hello.' } })).status === 403, 'speaking is owner-only');
+    ok((await api('POST', '/assistant/voice/check', { token: eTok, body: { texts: ['Hello.'] } })).status !== 403, 'anyone can ask whether an answer can be read aloud');
+    ok((await api('POST', '/assistant/voice', { token: eTok, body: { text: 'Hello.' } })).status !== 403, 'and have it read aloud');
     ok((await api('POST', '/assistant/ask', { token: wTok, body: { question: '  ' } })).status === 400, 'empty question rejected');
     const off = await api('POST', '/assistant/ask', { token: wTok, body: { question: 'can I bring my child to a job?', lang: 'en' } });
     ok(off.status === 503 && off.json?.reason === 'not_configured', 'with no key, it says so rather than failing');
@@ -895,6 +895,8 @@ async function run() {
     });
     ok((await api('GET', '/me/id-verification', { token: empTok })).json?.status === 'verified',
       'and approving it actually verifies them — this silently did nothing before');
+    const found = (await api('GET', `/users/search?q=${encodeURIComponent('Naledi')}`, { token: wTok })).json?.results?.find((r) => r.name === 'Naledi Khumalo');
+    ok(found?.idVerified === true, 'and people search shows them as verified', JSON.stringify(found));
   }
   delete process.env.VUKA_ADMIN_TOKEN;
 
