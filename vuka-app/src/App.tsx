@@ -4,6 +4,7 @@ import { Splash } from './components/Splash';
 import { dismissBootSplash, splashReady } from './lib/boot';
 import { AppShell } from './components/AppShell';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { loadScreen, takeResumeScreen } from './lib/lazyScreen';
 import { Toast } from './components/Toast';
 import { Onboarding } from './features/onboarding/Onboarding';
 import { WorkerHome } from './features/worker/WorkerHome';
@@ -21,23 +22,12 @@ import { MyJobs } from './features/employer/MyJobs';
 import { Applicants } from './features/employer/Applicants';
 import { EmployerProfile } from './features/employer/EmployerProfile';
 import { Messages, ChatThread } from './features/chat/Chat';
-/* Msizi is owner-only for now, so its five-language knowledge base and voice
-   code load only when it is opened, instead of in every user's first download. */
-const Msizi = lazy(() => import('./features/msizi/Msizi')
-  .then((m) => ({ default: m.Msizi }))
-  /* A deploy while the app was open removes the old build's files, so this
-     one can be gone by the time it is asked for. Reload onto the new build
-     rather than show an error; the session flag stops it looping offline. */
-  .catch((e) => {
-    try {
-      if (!sessionStorage.getItem('vuka-chunk-reload')) {
-        sessionStorage.setItem('vuka-chunk-reload', '1');
-        window.location.reload();
-        return new Promise<never>(() => {});
-      }
-    } catch { /* no storage: fall through to the error */ }
-    throw e;
-  }));
+/* Msizi's five-language knowledge base and voice code are a file of their
+   own, kept out of the first download (the launch screen waits for that one).
+   It is fetched quietly a few seconds after the app opens (see App below), and
+   loadScreen recovers if a deploy removed it. See lib/lazyScreen.ts. */
+const importMsizi = () => import('./features/msizi/Msizi');
+const Msizi = lazy(loadScreen(() => importMsizi().then((m) => ({ default: m.Msizi })), 'msizi'));
 import { PublicCv } from './features/public/PublicCv';
 import { OwnerPeoplePage } from './features/owner/People';
 import { PaystackReturn } from './components/CardPayments';
@@ -88,7 +78,7 @@ export function App() {
   /* Read so that choosing a language re-renders the whole tree: the catalogue
      (categories, tiers, badges) resolves its words on every read, and a
      re-render is what makes every screen read them again. */
-  useT();
+  const t = useT();
   const splashDone = useSplash();
   const booting = state.status === 'booting' || !splashDone;
 
@@ -97,6 +87,23 @@ export function App() {
      rest of the boot — which is the white flash this was built to end. */
   useEffect(() => {
     if (!booting) dismissBootSplash();
+  }, [booting]);
+
+  /* Fetch Msizi's file while this build is still the live one, so opening it
+     later works even if a deploy has happened since. */
+  const msiziOn = !!state.user?.features?.msizi;
+  useEffect(() => {
+    if (booting || !msiziOn) return undefined;
+    const id = window.setTimeout(() => { importMsizi().catch(() => { /* loadScreen handles it on open */ }); }, 3000);
+    return () => window.clearTimeout(id);
+  }, [booting, msiziOn]);
+
+  /* Opening Msizi reloaded the app onto a new build: open it again, so the
+     person lands where they tapped rather than back at home. */
+  useEffect(() => {
+    if (booting || state.status === 'anon') return;
+    if (takeResumeScreen() === 'msizi' && msiziOn) navigate('msizi');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [booting]);
 
   const cvId = publicCvId();
@@ -112,7 +119,7 @@ export function App() {
   if (screen === 'msizi' && state.user?.features?.msizi) {
     /* Before the role switch: Msizi answers for both roles, and asking it a
        question should never depend on which kind of account you have. */
-    content = <Suspense fallback={null}><Msizi /></Suspense>;
+    content = <Suspense fallback={<div className="grid place-items-center py-20" role="status" aria-label={t('action.loading')}><span className="inline-block w-9 h-9 rounded-full border-4 border-surface-3 border-t-brand-solid animate-spin" aria-hidden="true" /></div>}><Msizi /></Suspense>;
   } else if (screen === 'owner' && state.user?.features?.owner) {
     content = <OwnerPeoplePage />;
   } else if (screen === 'notifications') {
