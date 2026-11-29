@@ -3801,6 +3801,11 @@ function staticHeaders(res, path) {
 if (existsSync(STATIC_DIR)) {
   app.use(express.static(STATIC_DIR, { setHeaders: staticHeaders }));
   app.get('*', (req, res) => {
+    /* A build file that is not here is from an older build (the app was open
+       across a deploy). Answer 404, not the HTML shell: the shell made the
+       browser fail with a confusing "not a JavaScript file" error, and a
+       clean 404 is what the app's recovery (lib/lazyScreen.ts) looks for. */
+    if (req.path.startsWith('/assets/')) return res.status(404).type('text/plain').send('Not found');
     res.setHeader('Cache-Control', 'no-cache');
     // The shared-CV route is one HTML shell like every other screen, so the
     // header has to be set by path rather than by what gets rendered into it.
