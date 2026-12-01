@@ -221,6 +221,8 @@ export const xh = {
   'me.dataSaver': 'Umgcini wedatha',
   'me.dataSaverHint': 'Layisha imifanekiso embalwa nemincinci',
   'me.theme': 'Inkangeleko',
+  'me.themeDarkOn': 'Kusetyenziswa umbala omnyama',
+  'me.themeLightOn': 'Kusetyenziswa umbala okhanyayo',
   'me.safety': 'Iziko lokhuseleko',
   'me.privacy': 'Isaziso sabucala',
   'me.terms': 'Imigaqo yokuSebenzisa',

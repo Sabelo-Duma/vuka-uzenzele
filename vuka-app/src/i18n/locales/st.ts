@@ -221,6 +221,8 @@ export const st = {
   'me.dataSaver': 'Mmoloki wa data',
   'me.dataSaverHint': 'Laisa ditshwantsho tse seng kae le tse nyane',
   'me.theme': 'Ponahalo',
+  'me.themeDarkOn': 'Ho sebediswa mmala o lefifi',
+  'me.themeLightOn': 'Ho sebediswa mmala o bobebe',
   'me.safety': 'Setsi sa polokeho',
   'me.privacy': 'Tsebiso ya Lekunutu',
   'me.terms': 'Melawana ya Tshebediso',

@@ -237,6 +237,8 @@ export const en = {
   'me.dataSaver': 'Data saver',
   'me.dataSaverHint': 'Load fewer images and smaller photos',
   'me.theme': 'Appearance',
+  'me.themeDarkOn': 'Dark mode is on',
+  'me.themeLightOn': 'Light mode is on',
   'me.safety': 'Safety centre',
   'me.privacy': 'Privacy Notice',
   'me.terms': 'Terms of Use',
