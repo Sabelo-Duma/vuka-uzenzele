@@ -20,7 +20,7 @@
 import { Worker } from 'node:worker_threads';
 
 export const MP3_KBPS = 32;
-const MAX_QUEUE = 50;
+const MAX_QUEUE = 20;
 
 /** Is this buffer a WAV file (RIFF....WAVE)? */
 export function isWav(buf) {

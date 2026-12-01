@@ -220,7 +220,9 @@ export async function synthesize(rawText, requestedVoice) {
   if (audio.length < 100) throw Object.assign(new Error('voice: empty audio'), { code: 'unavailable' });
   cachePut(k, audio);
   await dbCachePut(k, voice, audio);
-  shrinkLater(k, voice, audio);
+  /* Not shrunk yet: most clips of a written-for-you AI answer are never asked
+     for again, and an encode costs CPU the requests need. Shrunk on the
+     second request, below. */
   return { audio, cached: false };
 }
 
@@ -311,12 +313,11 @@ async function loadWarmList() {
 /** How many of the written answers' clips are saved. For /api/health. */
 export async function warmProgress() {
   const list = await loadWarmList();
-  let saved = 0;
-  for (const text of list) {
-    try {
-      if (await get('SELECT 1 AS ok FROM tts_clips WHERE key = ?', [dbKey(`${defaultVoice()}\u0000${clean(text)}`)])) saved += 1;
-    } catch { /* not counted */ }
-  }
+  /* One query, not one per clip: /api/health is also the keep-awake ping. */
+  let have;
+  try { have = new Set((await all('SELECT key FROM tts_clips')).map((r) => r.key)); } catch { have = new Set(); }
+  const voice = defaultVoice();
+  const saved = list.filter((text) => have.has(dbKey(`${voice}\u0000${clean(text)}`))).length;
   return { saved, total: list.length };
 }
 
