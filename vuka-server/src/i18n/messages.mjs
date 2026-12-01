@@ -102,6 +102,7 @@ export const MESSAGES = [
   'No natural voice is set up.',
   'The natural voice is resting until tomorrow.',
   'The natural voice is not available right now.',
+  'That answer is not recorded in the natural voice.',
   'Describe the concern so we can help.',
   'Please shorten your report a little.',
   'This worker is no longer available. Browse other verified workers.',

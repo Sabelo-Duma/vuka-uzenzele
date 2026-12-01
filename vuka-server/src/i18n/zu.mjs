@@ -94,6 +94,7 @@ export const zu = {
   'No natural voice is set up.': 'Alikho izwi elizwakala njengelomuntu elisethiwe.',
   'The natural voice is resting until tomorrow.': 'Izwi elizwakala njengelomuntu liyaphumula kuze kube kusasa.',
   'The natural voice is not available right now.': 'Izwi elizwakala njengelomuntu alitholakali manje.',
+  'That answer is not recorded in the natural voice.': 'Leyo mpendulo ayiqoshiwe ngezwi elizwakala njengelomuntu.',
   'Describe the concern so we can help.': 'Chaza inkinga ukuze sikwazi ukusiza.',
   'Please shorten your report a little.': 'Sicela wenze umbiko wakho ube mfushane kancane.',
   'This worker is no longer available. Browse other verified workers.': 'Lo msebenzi akasatholakali. Buka abanye abasebenzi abaqinisekisiwe.',

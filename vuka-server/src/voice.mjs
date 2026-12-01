@@ -55,6 +55,21 @@ export function defaultVoice() {
 
 export const voiceConfigured = () => key() !== '';
 
+/* ---- One voice, without waiting (2026-12-01) ----------------------------
+
+   Reported: Msizi said "speaking", went quiet for seconds, then spoke in a
+   different voice. Making clips while people waited spent the free allowance
+   (in practice 15-20 clips a day, not the advertised 100) by mid-morning, and
+   from then on every new answer fell back to the phone's voice after the wait.
+
+   The owner chose: the natural voice for answers that are already recorded,
+   the phone's voice for the rest, decided at once. So by default nothing is
+   made while someone waits. The recorder (warmOnce, below) spends the whole
+   allowance on the written answers instead, round the clock, until every one
+   is recorded. VUKA_TTS_LIVE=1 brings back making clips on request (worth it
+   only on a paid plan, where there is allowance to spare). */
+export const liveVoice = () => process.env.VUKA_TTS_LIVE === '1';
+
 /* ---- budget and back-off ---------------------------------------------- */
 
 let day = '';
@@ -152,6 +167,7 @@ export function voiceStats() {
     usedToday: used,
     dailyCap: DAILY_CAP,
     cached: cache.size,
+    live: liveVoice(),
     blocked: Date.now() < blockedUntil ? blockedReason : null,
   };
 }
@@ -166,7 +182,7 @@ function clean(text) {
  * shrunk; send it with mp3.audioType), or throws with `.code`:
  * 'not_configured' | 'too_long' | 'empty' | 'over_budget' | 'unavailable'.
  */
-export async function synthesize(rawText, requestedVoice) {
+export async function synthesize(rawText, requestedVoice, { savedOnly = false } = {}) {
   const text = clean(rawText);
   if (!text) throw Object.assign(new Error('empty'), { code: 'empty' });
   if (text.length > MAX_CHARS) throw Object.assign(new Error('too long'), { code: 'too_long' });
@@ -180,6 +196,7 @@ export async function synthesize(rawText, requestedVoice) {
      restarts and deploys. */
   const stored = await dbCacheGet(k);
   if (stored) { cachePut(k, stored); shrinkLater(k, voice, stored); return { audio: stored, cached: true }; }
+  if (savedOnly) throw Object.assign(new Error('not recorded'), { code: 'not_saved' });
 
   rollDay();
   if (Date.now() < blockedUntil) throw Object.assign(new Error(`blocked: ${blockedReason}`), { code: 'over_budget' });
@@ -282,6 +299,7 @@ export async function canSpeakAll(texts, requestedVoice) {
     missing += 1;
   }
   if (missing === 0) return true;
+  if (!liveVoice()) return false; // only recorded answers are read in the natural voice
   rollDay();
   if (Date.now() < blockedUntil) return false;
   return used + missing <= DAILY_CAP;
@@ -328,7 +346,9 @@ function quietHours(now = new Date()) {
 }
 
 export async function warmOnce({ perRun = 2, force = false } = {}) {
-  if (!voiceConfigured() || (!force && !quietHours())) return 0;
+  /* At night only while people's own requests share the allowance; when they
+     do not (the default), the recorder may use it at any hour. */
+  if (!voiceConfigured() || (!force && liveVoice() && !quietHours())) return 0;
   rollDay();
   if (Date.now() < blockedUntil) return 0;
   const voice = defaultVoice();

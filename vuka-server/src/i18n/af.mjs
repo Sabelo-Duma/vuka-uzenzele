@@ -94,6 +94,7 @@ export const af = {
   'No natural voice is set up.': 'Geen natuurlike stem is opgestel nie.',
   'The natural voice is resting until tomorrow.': 'Die natuurlike stem rus tot môre.',
   'The natural voice is not available right now.': 'Die natuurlike stem is nie nou beskikbaar nie.',
+  'That answer is not recorded in the natural voice.': 'Daardie antwoord is nie in die natuurlike stem opgeneem nie.',
   'Describe the concern so we can help.': 'Beskryf die bekommernis sodat ons kan help.',
   'Please shorten your report a little.': 'Maak asseblief jou verslag ’n bietjie korter.',
   'This worker is no longer available. Browse other verified workers.': 'Hierdie werker is nie meer beskikbaar nie. Kyk na ander geverifieerde werkers.',
