@@ -1,7 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
-import rateLimit from 'express-rate-limit';
+import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 import morgan from 'morgan';
 import { existsSync } from 'node:fs';
 import { basename, join, sep } from 'node:path';
@@ -2477,7 +2477,8 @@ const sttLimiter = rateLimit({
   max: 20,
   standardHeaders: true,
   legacyHeaders: false,
-  keyGenerator: (req) => req.user?.id ?? req.ip,
+  /* ipKeyGenerator groups an IPv6 address by its /56, so one phone cannot dodge the limit by rotating addresses. */
+  keyGenerator: (req) => req.user?.id ?? ipKeyGenerator(req.ip),
   message: { error: 'Slow down a little.', reason: 'slow_down' },
 });
 app.post('/api/assistant/transcribe', requireAuth, requireMsizi, sttLimiter,
