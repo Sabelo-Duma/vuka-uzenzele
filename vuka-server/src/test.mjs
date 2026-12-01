@@ -804,6 +804,52 @@ async function run() {
     ok((await api('POST', '/assistant/voice/check', { body: { texts: ['Hello.'] } })).status === 401, 'the whole-answer voice check requires auth');
     ok((await api('POST', '/assistant/voice/check', { token: wTok, body: { texts: ['Hello.'] } })).json?.speakable === false,
       'with no voice set up, no answer is promised in the natural voice');
+
+    /* Clips are sent as MP3, not the provider's WAV (Render suspended the site
+       for bandwidth on 2026-11-30). A saved WAV is served once as it is, then
+       swapped for its MP3, which is what everyone after gets. */
+    {
+      const M = await import('./mp3.mjs');
+      const V = await import('./voice.mjs');
+      const { run: dbRun } = await import('./db.mjs');
+      const { createHash } = await import('node:crypto');
+      const makeWav = (rate, seconds, { unknownSize = false } = {}) => {
+        const n = rate * seconds;
+        const b = Buffer.alloc(44 + n * 2);
+        b.write('RIFF', 0, 'latin1'); b.writeUInt32LE(unknownSize ? 0xffffffff : 36 + n * 2, 4); b.write('WAVE', 8, 'latin1');
+        b.write('fmt ', 12, 'latin1'); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22);
+        b.writeUInt32LE(rate, 24); b.writeUInt32LE(rate * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34);
+        b.write('data', 36, 'latin1'); b.writeUInt32LE(unknownSize ? 0xffffffff : n * 2, 40);
+        for (let i = 0; i < n; i++) b.writeInt16LE(Math.round(Math.sin(i / 9) * 6000 + Math.sin(i / 37) * 3000), 44 + i * 2);
+        return b;
+      };
+      const wav = makeWav(24000, 3);
+      ok(M.isWav(wav) && M.audioType(wav) === 'audio/wav', 'a WAV is recognised');
+      ok(M.decodeWav(makeWav(24000, 1, { unknownSize: true })).samples.length === 24000, 'a streamed WAV with no size still reads');
+      const mp3 = await M.encodeMp3(wav);
+      ok(!M.isWav(mp3) && M.audioType(mp3) === 'audio/mpeg' && mp3.length < wav.length / 8, `MP3 is far smaller (${wav.length} → ${mp3.length} bytes)`);
+      ok(await M.encodeMp3(Buffer.from('RIFF0000WAVEjunk')).then(() => false, () => true), 'an unreadable WAV is refused, not crashed on');
+
+      const text = 'Welcome to Vooka.';
+      await dbRun('INSERT INTO tts_clips (key, voice, bytes, size, created_at, used_at) VALUES (?,?,?,?,?,?)',
+        [createHash('sha256').update(`hannah\u0000${text}`).digest('hex'), 'hannah', wav, wav.length, new Date().toISOString(), new Date().toISOString()]);
+      process.env.VUKA_GROQ_API_KEY = 'test-not-called';
+      try {
+        const fetchClip = async () => {
+          const r = await fetch(BASE + '/assistant/voice', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${wTok}` }, body: JSON.stringify({ text }) });
+          return { status: r.status, type: r.headers.get('content-type'), bytes: (await r.arrayBuffer()).byteLength };
+        };
+        const first = await fetchClip();
+        ok(first.status === 200 && /audio\/wav/.test(first.type) && first.bytes === wav.length, 'a saved WAV is served at once, nobody waits for encoding');
+        await V.voiceShrinkSettled();
+        const second = await fetchClip();
+        ok(second.status === 200 && /audio\/mpeg/.test(second.type) && second.bytes < wav.length / 8, 'after that the same clip is sent as MP3');
+        const row = await dbGet('SELECT size FROM tts_clips WHERE key = ?', [createHash('sha256').update(`hannah\u0000${text}`).digest('hex')]);
+        ok(Number(row?.size) === second.bytes, 'and the saved copy is the MP3, so it survives a restart');
+      } finally {
+        delete process.env.VUKA_GROQ_API_KEY;
+      }
+    }
   }
 
   // 9j) safety reports are stored, not just toasted

@@ -339,7 +339,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return () => { cancelled = true; };
   }, [establish]);
 
-  // Keep the unread-message badge fresh while signed in (light polling).
+  /* Keep the badges fresh while signed in. Only while the app is on screen:
+     a worker's check fetches the CV and jobs too, and an app left open in the
+     background used to repeat that every 20 s all day, for nobody. On
+     2026-11-30 Render suspended the site for using its free 5 GB of monthly
+     bandwidth. Coming back to the app checks straight away instead. */
   useEffect(() => {
     if (state.status !== 'authed') return;
     let cancelled = false;
@@ -381,9 +385,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
         }
       } catch { /* offline — try again on the next tick */ }
     };
-    tick();
-    const iv = setInterval(tick, 20000);
-    return () => { cancelled = true; clearInterval(iv); };
+    let last = 0;
+    const tickIfSeen = () => {
+      if (document.hidden) return;
+      last = Date.now();
+      void tick();
+    };
+    const onVisible = () => { if (!document.hidden && Date.now() - last > 10_000) tickIfSeen(); };
+    tickIfSeen();
+    const iv = setInterval(tickIfSeen, 30_000);
+    document.addEventListener('visibilitychange', onVisible);
+    return () => { cancelled = true; clearInterval(iv); document.removeEventListener('visibilitychange', onVisible); };
   }, [state.status]);
 
   const register = useCallback(async (input: RegisterInput) => {

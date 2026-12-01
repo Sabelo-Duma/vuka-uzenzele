@@ -503,6 +503,11 @@ export interface OwnerPeople {
   people: OwnerPerson[];
 }
 
+/* Msizi's voice clips already fetched this session, most recent last. About
+   40 KB each as MP3, so this is a couple of megabytes at most. */
+const voiceClips = new Map<string, Blob>();
+const VOICE_CLIPS_KEPT = 40;
+
 export const api = {
   /** Everyone who has joined. Owner only; the server refuses anyone else. */
   ownerPeople: () => request<OwnerPeople>('GET', '/owner/people'),
@@ -669,13 +674,17 @@ export const api = {
     entries: { title: string; body: string }[];
     history: { q: string; a: string }[];
   }) => request<{ answer: string; provider: string; offTopic?: boolean }>('POST', '/assistant/ask', input),
-  /* One clip of Msizi's natural voice, as WAV. Throws ApiError (status 429 or
+  /* One clip of Msizi's natural voice (MP3, or WAV the first time a clip is
+     made). Kept in memory for the session, so replaying an answer does not
+     download it again. Throws ApiError (status 429 or
      503 when the free allowance is spent or no voice is set up), and the
      caller falls back to the phone's own voice. */
   /* Can the whole answer be read in the natural voice? One voice per answer. */
   assistantVoiceCheck: async (texts: string[]): Promise<boolean> =>
     (await request<{ speakable: boolean }>('POST', '/assistant/voice/check', { texts })).speakable,
   assistantVoice: async (text: string): Promise<Blob> => {
+    const kept = voiceClips.get(text);
+    if (kept) { voiceClips.delete(text); voiceClips.set(text, kept); return kept; }
     let res: Response;
     try {
       res = await fetch(`${BASE}/assistant/voice`, {
@@ -692,7 +701,10 @@ export const api = {
       // i18n-ignore: never shown; the caller falls back to the phone's own voice
       throw new ApiError('voice unavailable', res.status, reason);
     }
-    return res.blob();
+    const clip = await res.blob();
+    voiceClips.set(text, clip);
+    while (voiceClips.size > VOICE_CLIPS_KEPT) voiceClips.delete(voiceClips.keys().next().value as string);
+    return clip;
   },
   /* A spoken question, as text. Only for languages in config.sttLangs; the
      recording is not stored on the server. */

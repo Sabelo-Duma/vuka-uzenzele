@@ -31,6 +31,7 @@
 
 import { createHash } from 'node:crypto';
 import { all, get, run, toBytes } from './db.mjs';
+import { encodeMp3, isWav } from './mp3.mjs';
 
 const MODEL = 'canopylabs/orpheus-v1-english';
 const API_URL = 'https://api.groq.com/openai/v1/audio/speech';
@@ -161,7 +162,8 @@ function clean(text) {
 }
 
 /**
- * Speak one clip. Resolves to a WAV Buffer, or throws with `.code`:
+ * Speak one clip. Resolves to an audio Buffer (WAV the first time, MP3 once
+ * shrunk; send it with mp3.audioType), or throws with `.code`:
  * 'not_configured' | 'too_long' | 'empty' | 'over_budget' | 'unavailable'.
  */
 export async function synthesize(rawText, requestedVoice) {
@@ -173,11 +175,11 @@ export async function synthesize(rawText, requestedVoice) {
   const voice = VOICES.includes(requestedVoice) ? requestedVoice : defaultVoice();
   const k = `${voice}\u0000${text}`;
   const hit = cacheGet(k);
-  if (hit) return { audio: hit, cached: true };
+  if (hit) { shrinkLater(k, voice, hit); return { audio: hit, cached: true }; }
   /* Then the durable copy: a clip bought once is never bought again, across
      restarts and deploys. */
   const stored = await dbCacheGet(k);
-  if (stored) { cachePut(k, stored); return { audio: stored, cached: true }; }
+  if (stored) { cachePut(k, stored); shrinkLater(k, voice, stored); return { audio: stored, cached: true }; }
 
   rollDay();
   if (Date.now() < blockedUntil) throw Object.assign(new Error(`blocked: ${blockedReason}`), { code: 'over_budget' });
@@ -218,7 +220,40 @@ export async function synthesize(rawText, requestedVoice) {
   if (audio.length < 100) throw Object.assign(new Error('voice: empty audio'), { code: 'unavailable' });
   cachePut(k, audio);
   await dbCachePut(k, voice, audio);
+  shrinkLater(k, voice, audio);
   return { audio, cached: false };
+}
+
+/* ---- WAV to MP3, after the fact (see mp3.mjs) ---------------------------
+
+   The provider sends WAV, twelve times the size of the MP3. The person who
+   asked first is not kept waiting for the encoding: they get the WAV, and the
+   clip is swapped for its MP3 in both caches for everyone after. Clips saved
+   before this existed are swapped the first time someone asks for them. */
+
+const shrinking = new Set();
+/* A clip the encoder could not read is not tried again on every request. */
+const unshrinkable = new Set();
+/** Resolves when the encodes started so far have finished. For tests. */
+export async function voiceShrinkSettled() {
+  while (shrinking.size) await new Promise((r) => setTimeout(r, 20));
+}
+
+function shrinkLater(k, voice, audio) {
+  if (!isWav(audio) || shrinking.has(k) || unshrinkable.has(k) || process.env.VUKA_TTS_MP3 === '0') return;
+  shrinking.add(k);
+  encodeMp3(audio)
+    .then(async (mp3) => {
+      if (mp3.length < 100 || mp3.length >= audio.length) return;
+      if (cache.has(k)) cachePut(k, mp3);
+      await dbCachePut(k, voice, mp3);
+    })
+    .catch((e) => {
+      /* Stays a WAV. A full queue is tried again next time it is asked for;
+         a WAV the encoder cannot read is not. */
+      if (!/queue full/.test(String(e?.message)) && unshrinkable.size < 1000) unshrinkable.add(k);
+    })
+    .finally(() => shrinking.delete(k));
 }
 
 /**
