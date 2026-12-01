@@ -846,6 +846,15 @@ async function run() {
         ok(second.status === 200 && /audio\/mpeg/.test(second.type) && second.bytes < wav.length / 8, 'after that the same clip is sent as MP3');
         const row = await dbGet('SELECT size FROM tts_clips WHERE key = ?', [createHash('sha256').update(`hannah\u0000${text}`).digest('hex')]);
         ok(Number(row?.size) === second.bytes, 'and the saved copy is the MP3, so it survives a restart');
+
+        /* One voice per answer, decided at once: only recorded answers are read
+           in the natural voice, and nothing is made while someone waits. */
+        const fresh = await api('POST', '/assistant/voice', { token: wTok, body: { text: 'A sentence nobody has recorded.' } });
+        ok(fresh.status === 404 && fresh.json?.reason === 'not_saved', 'an answer that is not recorded is refused at once, not made while they wait');
+        ok((await api('POST', '/assistant/voice/check', { token: wTok, body: { texts: [text] } })).json?.speakable === true,
+          'a recorded answer is promised in the natural voice');
+        ok((await api('POST', '/assistant/voice/check', { token: wTok, body: { texts: [text, 'A sentence nobody has recorded.'] } })).json?.speakable === false,
+          'an answer only partly recorded is read wholly by the phone, never switching halfway');
       } finally {
         delete process.env.VUKA_GROQ_API_KEY;
       }

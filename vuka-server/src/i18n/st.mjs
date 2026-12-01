@@ -94,6 +94,7 @@ export const st = {
   'No natural voice is set up.': 'Ha ho lentswe la tlhaho le hlophisitsweng.',
   'The natural voice is resting until tomorrow.': 'Lentswe la tlhaho le phomotse ho fihlela hosane.',
   'The natural voice is not available right now.': 'Lentswe la tlhaho ha le fumanehe hona jwale.',
+  'That answer is not recorded in the natural voice.': 'Karabo eo ha e a rekotwa ka lentswe la tlhaho.',
   'Describe the concern so we can help.': 'Hlalosa bothata hore re tle re o thuse.',
   'Please shorten your report a little.': 'Ka kopo kgutsufatsa tlaleho ya hao hanyane.',
   'This worker is no longer available. Browse other verified workers.': 'Mosebetsi enwa ha a sa fumaneha. Sheba basebetsi ba bang ba netefaditsweng.',

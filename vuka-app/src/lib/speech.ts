@@ -448,6 +448,8 @@ let neuralOffUntil = 0;
 const NEURAL_BACKOFF_MS = 10 * 60 * 1000;
 /** A one-off failure — offline for a moment, a refused playback — backs off briefly. */
 const NEURAL_BLIP_MS = 60 * 1000;
+/** How long to wait for the audio to wake (iPhone, after the microphone) before the phone's voice reads the answer. */
+const AUDIO_WAIT_MS = 1500;
 /** The server's per-clip limit is 200; a margin for whitespace differences. */
 export const CLIP_CHARS = 190;
 
@@ -704,54 +706,49 @@ async function speakNeural(
 ): Promise<void> {
   const source = neuralSource;
   if (!source) { fallback(clips); return; }
-  /* Can this device play a clip right now? Checked BEFORE anything is fetched,
-     because every clip spends a slice of a small free daily allowance. On iOS
-     the audio context is often left suspended or "interrupted" after the
-     microphone has been open, and resume() outside a tap is refused — then the
-     phone's voice reads it, and no allowance is wasted. */
-  const c = audioContext();
-  if (c && !(await audioRunning(c, 2500))) {
-    /* This answer only. No back-off: the next one will very likely play. */
-    if (generation === speakGeneration) fallback(clips);
-    return;
-  }
-  if (generation !== speakGeneration) return;
-  /* One voice per answer. If the server cannot promise the whole answer in
-     the natural voice (allowance spent, clips not saved), the phone reads all
-     of it — never a switch halfway through a sentence. */
-  if (neuralCheck) {
-    let whole = false;
-    try { whole = await neuralCheck(clips); } catch { whole = false; }
-    if (generation !== speakGeneration) return;
-    if (!whole) { fallback(clips); return; }
-  }
   /* A clip that fails for a passing reason (a slow moment on the server, a
      dropped connection) is asked for once more before the phone's voice takes
      over: switching voices halfway through an answer is what people notice
      (reported 2026-12-01, "feels like it uses different voices"). A refusal
-     (429 allowance spent, 503 no voice) is final at once. */
+     (404 not recorded, 429, 503 no voice) is final at once. */
   const fetchClip = (i: number) => {
     const pending = source(clips[i]).catch((e: unknown) => {
       const status = (e as { status?: number }).status ?? 0;
-      if (status === 429 || status === 503 || status === 400 || generation !== speakGeneration) throw e;
+      if (status === 404 || status === 429 || status === 503 || status === 400 || generation !== speakGeneration) throw e;
       return new Promise<void>((r) => { window.setTimeout(r, 400); }).then(() => source(clips[i]));
     });
     pending.catch(() => { /* handled where awaited */ });
     return pending;
   };
+
+  /* Which voice, decided at once (reported 2026-12-01: "it says speaking, waits
+     a good few seconds, then starts in a weird voice"). Three things used to
+     happen one after another: wait up to 2.5 s for the audio to wake, ask the
+     server, then fetch the first clip. Now all three start together, and the
+     answer goes to the phone's voice as soon as any of them says no.
+       - Is EVERY clip of this answer recorded? The server only reads recorded
+         answers in the natural voice, so an answer never switches halfway.
+       - Can this device play now? On an iPhone the audio is often left
+         "interrupted" for a moment after the microphone; 1.5 s at most. */
+  const c = audioContext();
   let next = fetchClip(0);
+  const ready = c ? audioRunning(c, AUDIO_WAIT_MS) : Promise.resolve(true);
+  const whole = neuralCheck ? neuralCheck(clips).catch(() => false) : Promise.resolve(true);
+  const [canPlay, recorded] = await Promise.all([ready, whole]);
+  if (generation !== speakGeneration) return;
+  if (!canPlay || !recorded) { fallback(clips); return; }
+
   for (let i = 0; i < clips.length; i++) {
     let blob: Blob;
     try {
       blob = await next;
     } catch (e) {
-      /* Out of allowance, or no voice set up (429/503): stay off for a while.
-         Anything else is probably a blip, and is retried a minute later. */
-      /* 503: no natural voice is set up at all — stay off for a while. 429
-         and blips: briefly; the whole-answer check keeps answers in one
-         voice, and saved clips still play while the allowance is spent. */
+      /* 503: no natural voice is set up at all, so stay off for a while. A
+         passing failure (already retried once) rests the natural voice for a
+         minute so the next answers are not started in it and cut over. 404,
+         "not recorded", says nothing about the next answer. */
       const status = (e as { status?: number }).status ?? 0;
-      neuralOffUntil = Date.now() + (status === 503 ? NEURAL_BACKOFF_MS : NEURAL_BLIP_MS);
+      if (status !== 404) neuralOffUntil = Date.now() + (status === 503 ? NEURAL_BACKOFF_MS : NEURAL_BLIP_MS);
       if (generation === speakGeneration) fallback(clips.slice(i));
       return;
     }
@@ -771,6 +768,7 @@ async function speakNeural(
   }
   finish();
 }
+
 
 /* There was an audioMode() here that set navigator.audioSession.type. Setting
    it to "playback" is what stopped the iPhone microphone working a second

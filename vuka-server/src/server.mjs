@@ -27,7 +27,7 @@ import {
   paymentForApplication, verifySignature,
 } from './payments.mjs';
 import { askAssistant, aiConfigured, aiStats } from './assistant.mjs';
-import { synthesize, voiceStats, voiceCacheStats, canSpeakAll, warmProgress, startVoiceWarmer } from './voice.mjs';
+import { synthesize, liveVoice, voiceStats, voiceCacheStats, canSpeakAll, warmProgress, startVoiceWarmer } from './voice.mjs';
 import { audioType } from './mp3.mjs';
 import { transcribe, sttConfigured, sttStats, STT_LANGS, STT_MAX_BYTES } from './transcribe.mjs';
 import {
@@ -2505,13 +2505,14 @@ app.post('/api/assistant/voice/check', requireAuth, requireMsizi, voiceLimiter, 
 
 app.post('/api/assistant/voice', requireAuth, requireMsizi, voiceLimiter, asyncH(async (req, res) => {
   try {
-    const { audio, cached } = await synthesize(req.body?.text, req.body?.voice);
+    const { audio, cached } = await synthesize(req.body?.text, req.body?.voice, { savedOnly: !liveVoice() });
     res.set('Content-Type', audioType(audio));
     res.set('Cache-Control', 'private, max-age=86400');
     res.set('X-Voice-Cache', cached ? 'hit' : 'miss');
     res.send(audio);
   } catch (e) {
     if (e.code === 'empty' || e.code === 'too_long') return res.status(400).json({ error: 'That clip is not speakable.', reason: e.code });
+    if (e.code === 'not_saved') return res.status(404).json({ error: 'That answer is not recorded in the natural voice.', reason: e.code });
     if (e.code === 'not_configured') return res.status(503).json({ error: 'No natural voice is set up.', reason: e.code });
     if (e.code === 'over_budget') return res.status(429).json({ error: 'The natural voice is resting until tomorrow.', reason: e.code });
     captureError(e, 'assistant:voice');

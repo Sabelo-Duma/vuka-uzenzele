@@ -94,6 +94,7 @@ export const xh = {
   'No natural voice is set up.': 'Akukho lizwi lendalo limisiweyo.',
   'The natural voice is resting until tomorrow.': 'Ilizwi lendalo liyaphumla de kube ngomso.',
   'The natural voice is not available right now.': 'Ilizwi lendalo alifumaneki ngoku.',
+  'That answer is not recorded in the natural voice.': 'Loo mpendulo ayirekhodwanga ngelizwi lendalo.',
   'Describe the concern so we can help.': 'Chaza ingxaki ukuze sikwazi ukunceda.',
   'Please shorten your report a little.': 'Nceda uyenze mfutshane kancinci ingxelo yakho.',
   'This worker is no longer available. Browse other verified workers.': 'Lo msebenzi akasafumaneki. Khangela abanye abasebenzi abaqinisekisiweyo.',
