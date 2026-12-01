@@ -725,8 +725,17 @@ async function speakNeural(
     if (generation !== speakGeneration) return;
     if (!whole) { fallback(clips); return; }
   }
+  /* A clip that fails for a passing reason (a slow moment on the server, a
+     dropped connection) is asked for once more before the phone's voice takes
+     over: switching voices halfway through an answer is what people notice
+     (reported 2026-12-01, "feels like it uses different voices"). A refusal
+     (429 allowance spent, 503 no voice) is final at once. */
   const fetchClip = (i: number) => {
-    const pending = source(clips[i]);
+    const pending = source(clips[i]).catch((e: unknown) => {
+      const status = (e as { status?: number }).status ?? 0;
+      if (status === 429 || status === 503 || status === 400 || generation !== speakGeneration) throw e;
+      return new Promise<void>((r) => { window.setTimeout(r, 400); }).then(() => source(clips[i]));
+    });
     pending.catch(() => { /* handled where awaited */ });
     return pending;
   };
