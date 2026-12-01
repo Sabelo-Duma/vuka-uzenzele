@@ -221,6 +221,8 @@ export const zu = {
   'me.dataSaver': 'Isonga idatha',
   'me.dataSaverHint': 'Layisha izithombe ezimbalwa nezincane',
   'me.theme': 'Ukubukeka',
+  'me.themeDarkOn': 'Kusetshenziswa umbala omnyama',
+  'me.themeLightOn': 'Kusetshenziswa umbala okhanyayo',
   'me.safety': 'Isikhungo sokuphepha',
   'me.privacy': 'Isaziso Sobumfihlo',
   'me.terms': 'Imigomo Yokusebenzisa',

@@ -5,6 +5,7 @@ import { useApp } from '../../store/appStore';
 import { Avatar, Card } from '../../components/ui';
 import { AccountBar } from '../../components/AppShell';
 import { InstallButton } from '../../components/InstallButton';
+import { AppearanceRow } from '../../components/AppearanceRow';
 import { FollowingCard } from '../../components/FollowButton';
 import { Icon } from '../../components/Icon';
 import { BankingSheet, BlockedSheet, IdentitySheet, SafetySheet } from '../profile/SettingsSheets';
@@ -87,6 +88,7 @@ export function EmployerProfile() {
           </Card>
         </button>
       ))}
+      <AppearanceRow />
 
       <p className="text-center text-small text-dim leading-relaxed px-4 py-2">{t('employer.profile.twoWay')}</p>
       <div className="mt-2"><AccountBar /></div>

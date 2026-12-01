@@ -220,12 +220,31 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Icon name="assistant" size={20} />
             <span>{t('msizi.open')}</span>
           </button>}
+          {/* Notifications, and the owner's people list, are places to go, so
+              on a computer they are menu items like the rest. They used to be
+              icon buttons at the foot of the sidebar under an "Appearance"
+              label meant for the light/dark switch, which now lives on Me. */}
+          <button
+            onClick={() => navigate('notifications')}
+            aria-current={current === 'notifications' ? 'page' : undefined}
+            className={`flex items-center gap-3 rounded-xl px-3.5 py-3 text-small font-bold transition
+              ${current === 'notifications' ? 'bg-brand-solid text-brand-on' : 'text-dim hover:bg-surface-2 hover:text-ink'}`}
+          >
+            <Icon name="bell" size={20} />
+            <span>{t('me.notifications')}</span>
+            <span className="ml-auto"><UnreadBadge count={state.notices} onDark={current === 'notifications'} /></span>
+          </button>
+          {state.user?.features?.owner && <button
+            onClick={() => navigate('owner')}
+            aria-current={current === 'owner' ? 'page' : undefined}
+            className={`flex items-center gap-3 rounded-xl px-3.5 py-3 text-small font-bold transition
+              ${current === 'owner' ? 'bg-brand-solid text-brand-on' : 'text-dim hover:bg-surface-2 hover:text-ink'}`}
+          >
+            <Icon name="talent" size={20} />
+            <span>{t('owner.title')}</span>
+          </button>}
         </nav>
         <div className="mt-auto pt-5 flex flex-col gap-3">
-          <div className="flex items-center justify-between">
-            <span className="text-micro text-faint font-semibold">{t('me.theme')}</span>
-            <div className="flex items-center gap-2"><OwnerButton /><Bell /><ThemeToggle /></div>
-          </div>
           <InstallButton className="w-full" />
           <AccountBar />
         </div>

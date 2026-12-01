@@ -218,6 +218,8 @@ export const af = {
   'me.dataSaver': 'Databespaarder',
   'me.dataSaverHint': 'Laai minder prente en kleiner foto’s',
   'me.theme': 'Voorkoms',
+  'me.themeDarkOn': 'Donker modus is aan',
+  'me.themeLightOn': 'Ligte modus is aan',
   'me.safety': 'Veiligheidsentrum',
   'me.privacy': 'Privaatheidskennisgewing',
   'me.terms': 'Gebruiksbepalings',

@@ -6,6 +6,7 @@ import { useApp } from '../../store/appStore';
 import { Avatar, Card, Chip, TierBadge } from '../../components/ui';
 import { AccountBar } from '../../components/AppShell';
 import { InstallButton } from '../../components/InstallButton';
+import { AppearanceRow } from '../../components/AppearanceRow';
 import { FollowingCard } from '../../components/FollowButton';
 import { Icon, type IconName } from '../../components/Icon';
 import { BankingSheet, BlockedSheet, EditProfileSheet, IdentitySheet, SafetySheet, LanguageSheet } from '../profile/SettingsSheets';
@@ -100,6 +101,7 @@ export function WorkerProfile() {
           </Card>
         </button>
       ))}
+      <AppearanceRow />
 
       <div className="mt-4"><AccountBar /></div>
 
