@@ -28,6 +28,7 @@ import {
 } from './payments.mjs';
 import { askAssistant, aiConfigured, aiStats } from './assistant.mjs';
 import { synthesize, voiceStats, voiceCacheStats, canSpeakAll, warmProgress, startVoiceWarmer } from './voice.mjs';
+import { audioType } from './mp3.mjs';
 import { transcribe, sttConfigured, sttStats, STT_LANGS, STT_MAX_BYTES } from './transcribe.mjs';
 import {
   PAYMENTS_MODE, EscrowError, fund, reverse, release, wallet, withdraw, fundingFor, escrowFor, gigTotalCents,
@@ -2504,7 +2505,7 @@ app.post('/api/assistant/voice/check', requireAuth, requireMsizi, voiceLimiter, 
 app.post('/api/assistant/voice', requireAuth, requireMsizi, voiceLimiter, asyncH(async (req, res) => {
   try {
     const { audio, cached } = await synthesize(req.body?.text, req.body?.voice);
-    res.set('Content-Type', 'audio/wav');
+    res.set('Content-Type', audioType(audio));
     res.set('Cache-Control', 'private, max-age=86400');
     res.set('X-Voice-Cache', cached ? 'hit' : 'miss');
     res.send(audio);

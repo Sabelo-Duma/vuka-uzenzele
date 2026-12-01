@@ -64,8 +64,11 @@ let syncing = false;
    stream at all. Both slow right down when the app is in the background, where
    nobody is looking and the push notification is what actually matters. */
 const SYNC_WHEN_LIVE_MS = 60_000;
-const SYNC_WHEN_POLLING_MS = 6_000;
-const SYNC_WHEN_HIDDEN_MS = 60_000;
+/* 10 s, not 6: each check is small, but an open app makes thousands a day, and
+   on 2026-11-30 Render suspended the site for using its free 5 GB of monthly
+   bandwidth. Hidden, the push notification does the work. */
+const SYNC_WHEN_POLLING_MS = 10_000;
+const SYNC_WHEN_HIDDEN_MS = 180_000;
 
 /** Backoff between reconnection attempts: 2s, 4s, 8s, 16s, 30s, 30s… */
 const backoffMs = () => Math.min(30_000, 2_000 * 2 ** Math.min(attempt, 4));
