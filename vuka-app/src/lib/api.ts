@@ -662,6 +662,8 @@ export const api = {
   saveBanking: (input: BankingInput) => request<BankingSummary>('PUT', '/me/banking', input),
   deleteBanking: () => request<{ ok: boolean }>('DELETE', '/me/banking'),
   getPreferences: () => request<Preferences>('GET', '/me/preferences'),
+  /** Tell the server's error log which list failed to load, so a list that breaks for one account is found and fixed instead of shown to them as a connection problem. Best-effort and silent. */
+  reportLoadFailure: (part: string, status: number, message: string) => { void request('POST', '/client/load-failure', { part, status, message: message.slice(0, 300) }).catch(() => {}); },
   savePreferences: (change: PreferencesChange) => request<Preferences>('PUT', '/me/preferences', change),
   listNotifications: () => request<{ items: Notice[]; unread: number }>('GET', '/notifications'),
   /** One by id, or all when no id is given. */
