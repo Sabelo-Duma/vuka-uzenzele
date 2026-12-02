@@ -2062,6 +2062,17 @@ app.get('/api/admin/errors', requireAdmin, (_req, res) => {
   res.json({ ...errorSummary(), errors: recentErrors() });
 });
 
+/* The app loads its lists one by one after sign-in. When one of them fails and
+   the rest load, the person is not told (there is nothing they can do) and the
+   app reports it here instead, so it lands in the error log with the others. */
+const LOAD_PARTS = new Set(['gigs', 'formal', 'applications', 'formalApplications', 'myJobs', 'invitations', 'prefs', 'talent']);
+app.post('/api/client/load-failure', requireAuth, (req, res) => {
+  const { part, status, message } = req.body || {};
+  if (!LOAD_PARTS.has(part)) return res.status(400).end();
+  captureError(new Error(`app could not load ${part}: ${Number(status) || 0} ${String(message ?? '').slice(0, 300)}`), `app load ${part}`, { role: req.user.role, status: Number(status) || 0 });
+  res.status(204).end();
+});
+
 /* Remove a listing. There is no other way to take one down: an employer who
    posts a mistake, a filled job or something abusive currently cannot, and
    neither can support. A QA probe titled with an HTML tag has been sitting at
@@ -2597,14 +2608,21 @@ app.get('/api/me/employer-rating', requireAuth, requireRole('employer'), asyncH(
 app.get('/api/talent', requireAuth, requireRole('employer'), asyncH(async (req, res) => {
   const nd = notDemo('u');
   const workers = await all(`SELECT u.id, u.name, p.*, u.id_verified AS verified FROM users u JOIN worker_profiles p ON p.user_id = u.id WHERE u.role = 'worker' AND u.id != ?${nd.sql} LIMIT 500`, [req.user.id, ...nd.params]);
-  const list = await Promise.all(workers.map(async (w) => {
-    const { cv } = await cvFor(w.id);
-    return {
-      id: w.id, name: w.name, initials: initialsOf(w.name), age: w.age, location: w.location,
-      skills: JSON.parse(w.skills || '[]'), idVerified: !!w.verified, color: w.color,
-      tagline: w.tagline, rating: cv.avg, jobsDone: cv.jobsDone, tier: cv.tier, badges: cv.earnedBadges,
-    };
-  }));
+  /* One worker whose record can't be read is left out and logged; it used to
+     fail the whole list, for every employer, on every sign-in. */
+  const list = (await Promise.all(workers.map(async (w) => {
+    try {
+      const { cv } = await cvFor(w.id);
+      return {
+        id: w.id, name: w.name ?? '', initials: initialsOf(w.name ?? ''), age: w.age, location: w.location,
+        skills: parseJson(w.skills) ?? [], idVerified: !!w.verified, color: w.color,
+        tagline: w.tagline, rating: cv.avg, jobsDone: cv.jobsDone, tier: cv.tier, badges: cv.earnedBadges,
+      };
+    } catch (err) {
+      captureError(err, 'GET /api/talent (one worker)', { workerId: w.id });
+      return null;
+    }
+  }))).filter(Boolean);
   list.sort((a, b) => b.jobsDone - a.jobsDone);
   res.json(list);
 }));

@@ -285,6 +285,21 @@ async function run() {
   ok(bongani?.tier?.name === 'Elite', 'seeded Bongani is Elite, got ' + bongani?.tier?.name);
   ok(talent.json.some((t) => t.name === 'Lwazi Khumalo' && t.jobsDone === 3), 'the newly-active worker appears in talent with 3 jobs');
 
+  // 9a) one worker whose saved skills cannot be read no longer fails the
+  //     whole list (it put a "couldn't load your data" banner on every sign-in)
+  {
+    const { run: dbRun, get: dbGet } = await import('./db.mjs');
+    const victim = talent.json.find((t) => t.name === 'Lwazi Khumalo');
+    const before = await dbGet('SELECT skills FROM worker_profiles WHERE user_id = ?', [victim.id]);
+    await dbRun('UPDATE worker_profiles SET skills = ? WHERE user_id = ?', ['not json', victim.id]);
+    const again = await api('GET', '/talent', { token: eTok });
+    ok(again.status === 200 && again.json.length >= talent.json.length - 1, 'talent still loads with one unreadable profile, got ' + again.status);
+    await dbRun('UPDATE worker_profiles SET skills = ? WHERE user_id = ?', [before.skills, victim.id]);
+    ok((await api('POST', '/client/load-failure', { token: eTok, body: { part: 'talent', status: 500, message: 'x' } })).status === 204, 'the app can report a list that failed');
+    ok((await api('POST', '/client/load-failure', { token: eTok, body: { part: 'nonsense' } })).status === 400, 'but only a list it really loads');
+    ok((await api('POST', '/client/load-failure', { body: { part: 'talent' } })).status === 401, 'and only when signed in');
+  }
+
   // 9b) hiring loop: employer invites the worker to their posted gig
   const myGigs = await api('GET', '/me/gigs', { token: eTok });
   ok(myGigs.json?.some((g) => g.id === postedId), 'employer sees their own posted gig');
