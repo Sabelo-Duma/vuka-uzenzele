@@ -31,17 +31,6 @@ export function FundingChip({ gig }: { gig: Gig }) {
   return null;
 }
 
-/** Said on every money screen while payments are a practice run. */
-export function TestModeNote({ className = '' }: { className?: string }) {
-  const t = useT();
-  return (
-    <p className={`flex gap-2 items-start rounded-2xl border border-line bg-info-soft px-3.5 py-2.5 text-small text-ink leading-snug ${className}`}>
-      <Icon name="alert" size={16} />
-      <span><BoldText text={t('common.funding.testMode')} /></span>
-    </p>
-  );
-}
-
 /** What a worker is told about a gig's pay before and after applying. */
 export function WorkerFundingPanel({ gig }: { gig: Gig }) {
   const t = useT();
@@ -67,7 +56,6 @@ export function WorkerFundingPanel({ gig }: { gig: Gig }) {
           <span><BoldText text={t('common.funding.releasedBody', { total })} /></span>
         </p>
       )}
-      {gig.paymentsMode !== 'live' && <TestModeNote className="mt-3" />}
     </div>
   );
 }

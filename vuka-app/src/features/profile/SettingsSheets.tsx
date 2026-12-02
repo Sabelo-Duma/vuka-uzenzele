@@ -188,9 +188,6 @@ export function IdentitySheet({ verified, onClose }: { verified: boolean; onClos
               ? `${t('profile.id.scanReview')} `
               : ''}{t('profile.id.checkTime')}
           </p>
-          <p className="text-micro text-dim mt-2 leading-relaxed">
-            {t('profile.id.homeAffairs')}
-          </p>
           <Button block variant="ghost" className="mt-5" onClick={onClose}>{t('action.close')}</Button>
         </>
       )}

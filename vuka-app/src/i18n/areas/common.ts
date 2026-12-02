@@ -13,7 +13,6 @@
  */
 export const common = {
   en: {
-    "common.pay.testMode": "<b>Paystack test mode.</b> Use a test card — no real money moves yet.",
     "common.pay.addTitle": "Add a card",
     "common.pay.addBody": "You add your card on Paystack’s secure page. To check the card works, Paystack charges {check} and it is refunded straight away. After that your card is only charged when a job you hired for is done.",
     "common.pay.email": "Email for receipts",
@@ -85,7 +84,6 @@ export const common = {
     'common.funding.held': 'Funds secured',
     'common.funding.released': 'Paid out',
     'common.funding.none': 'Awaiting funds',
-    'common.funding.testMode': '<b>Test mode.</b> Payments are a practice run for now — no real money moves yet.',
     'common.funding.heldBody': '<b>{total} is secured for this job.</b> The employer has already put the pay in. It goes into your Vuka wallet when the job is confirmed, and you withdraw it to your bank.',
     'common.funding.noneBody': '<b>The employer has not secured the pay yet.</b> You can apply now — but nobody can be hired or start work until the {total} is in.',
     'common.funding.releasedBody': '<b>{total} was paid into the wallet</b> when this job was confirmed.',
@@ -201,7 +199,6 @@ export const common = {
   },
 
   zu: {
-    "common.pay.testMode": "<b>Imodi yokuhlola ye-Paystack.</b> Sebenzisa ikhadi lokuhlola — ayikho imali yangempela ehambayo okwamanje.",
     "common.pay.addTitle": "Faka ikhadi",
     "common.pay.addBody": "Ufaka ikhadi lakho ekhasini eliphephile le-Paystack. Ukuze kuhlolwe ukuthi ikhadi liyasebenza, i-Paystack ikhokhisa u-{check} bese ibuyiselwa khona manjalo. Ngemva kwalokho ikhadi lakho likhokhiswa kuphela uma umsebenzi oqashele wona usuqediwe.",
     "common.pay.email": "I-imeyili yamarisidi",
@@ -273,7 +270,6 @@ export const common = {
     'common.funding.held': 'Imali ivikelwe',
     'common.funding.released': 'Kukhokhiwe',
     'common.funding.none': 'Kulindwe imali',
-    'common.funding.testMode': '<b>Imodi yokuhlola.</b> Izinkokhelo ziwukuzilolonga okwamanje — ayikho imali yangempela ehambayo okwamanje.',
     'common.funding.heldBody': '<b>U-{total} uvikelwe kulo msebenzi.</b> Umqashi usefake inkokhelo. Izongena esikhwameni sakho se-Vuka uma umsebenzi uqinisekisiwe, bese uyikhipha uyise ebhange lakho.',
     'common.funding.noneBody': '<b>Umqashi akakayivikeli inkokhelo.</b> Ungafaka isicelo manje — kodwa akekho ongaqashwa noma aqale umsebenzi kuze kufakwe u-{total}.',
     'common.funding.releasedBody': '<b>U-{total} ukhokhelwe esikhwameni</b> lapho lo msebenzi uqinisekiswa.',
@@ -389,7 +385,6 @@ export const common = {
   },
 
   xh: {
-    "common.pay.testMode": "<b>Imowudi yovavanyo ye-Paystack.</b> Sebenzisa ikhadi lovavanyo — akukho mali yokwenyani ihambayo okwangoku.",
     "common.pay.addTitle": "Yongeza ikhadi",
     "common.pay.addBody": "Wongeza ikhadi lakho kwiphepha elikhuselekileyo le-Paystack. Ukujonga ukuba ikhadi liyasebenza, i-Paystack ihlawulisa i-{check} ize ibuyiselwe kwangoko. Emva koko ikhadi lakho lihlawuliswa kuphela xa umsebenzi oqeshele wona ugqityiwe.",
     "common.pay.email": "I-imeyile yeerisithi",
@@ -461,7 +456,6 @@ export const common = {
     'common.funding.held': 'Imali ikhuselwe',
     'common.funding.released': 'Ihlawulwe',
     'common.funding.none': 'Kulindwe imali',
-    'common.funding.testMode': '<b>Imowudi yovavanyo.</b> Iintlawulo zezokuziqhelisa okwangoku — akukho mali yokwenyani ihambayo okwangoku.',
     'common.funding.heldBody': '<b>I-{total} ikhuselekile kulo msebenzi.</b> Umqeshi sele efake intlawulo. Iya kungena kwi-wallet yakho ye-Vuka xa umsebenzi uqinisekisiwe, uze uyikhuphele ebhankini yakho.',
     'common.funding.noneBody': '<b>Umqeshi akakayikhuseli intlawulo.</b> Ungafaka isicelo ngoku — kodwa akukho mntu unokuqeshwa okanye aqale umsebenzi de i-{total} ifakwe.',
     'common.funding.releasedBody': '<b>I-{total} ihlawulwe kwi-wallet</b> xa lo msebenzi wawuqinisekiswa.',
@@ -577,7 +571,6 @@ export const common = {
   },
 
   st: {
-    "common.pay.testMode": "<b>Mokgwa wa teko wa Paystack.</b> Sebedisa karete ya teko — ha ho tjhelete ya nnete e tsamayang hajwale.",
     "common.pay.addTitle": "Kenya karete",
     "common.pay.addBody": "O kenya karete ya hao leqepheng le sireletsehileng la Paystack. Ho hlahloba hore karete e a sebetsa, Paystack e lefisa {check} mme e kgutliswa hanghang. Kamora moo karete ya hao e lefiswa feela ha mosebetsi oo o o hirileng o phethilwe.",
     "common.pay.email": "Imeile ya diresiti",
@@ -649,7 +642,6 @@ export const common = {
     'common.funding.held': 'Tjhelete e sireleditswe',
     'common.funding.released': 'E lefilwe',
     'common.funding.none': 'Ho emetswe tjhelete',
-    'common.funding.testMode': '<b>Mokgwa wa teko.</b> Ditefo ke boikwetliso hajwale — ha ho tjhelete ya nnete e tsamayang.',
     'common.funding.heldBody': '<b>{total} e sireleditswe bakeng sa mosebetsi ona.</b> Mohiri o se a kentse tefo. E tla kena ho wallet ya hao ya Vuka ha mosebetsi o netefatswa, mme o e ntshetsa bankeng ya hao.',
     'common.funding.noneBody': '<b>Mohiri ha a so sireletse tefo.</b> O ka etsa kopo hona jwale — empa ha ho motho ya ka hirwang kapa a qala mosebetsi ho fihlela {total} e kentswe.',
     'common.funding.releasedBody': '<b>{total} e lefetswe ho wallet</b> ha mosebetsi ona o ne o netefatswa.',
@@ -765,7 +757,6 @@ export const common = {
   },
 
   af: {
-    "common.pay.testMode": "<b>Paystack-toetsmodus.</b> Gebruik ’n toetskaart — nog geen regte geld beweeg nie.",
     "common.pay.addTitle": "Voeg ’n kaart by",
     "common.pay.addBody": "Jy voeg jou kaart op Paystack se veilige blad by. Om te toets of die kaart werk, hef Paystack {check} en dit word dadelik terugbetaal. Daarna word jou kaart net gehef wanneer ’n werk waarvoor jy iemand aangestel het, klaar is.",
     "common.pay.email": "E-pos vir kwitansies",
@@ -837,7 +828,6 @@ export const common = {
     'common.funding.held': 'Fondse verseker',
     'common.funding.released': 'Uitbetaal',
     'common.funding.none': 'Wag vir fondse',
-    'common.funding.testMode': '<b>Toetsmodus.</b> Betalings is vir nou ’n oefenlopie — geen regte geld beweeg nog nie.',
     'common.funding.heldBody': '<b>{total} is verseker vir hierdie werk.</b> Die werkgewer het die betaling reeds ingesit. Dit gaan in jou Vuka-beursie wanneer die werk bevestig is, en jy onttrek dit na jou bank.',
     'common.funding.noneBody': '<b>Die werkgewer het nog nie die betaling verseker nie.</b> Jy kan nou aansoek doen — maar niemand kan aangestel word of begin werk voordat die {total} in is nie.',
     'common.funding.releasedBody': '<b>{total} is in die beursie inbetaal</b> toe hierdie werk bevestig is.',

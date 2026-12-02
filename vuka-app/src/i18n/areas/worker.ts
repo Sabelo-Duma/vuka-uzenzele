@@ -297,7 +297,6 @@ export const worker = {
 
     /* ---- WalletSheet ---- */
     'worker.wallet.sent': '{amount} sent to {to}',
-    'worker.wallet.sentTest': '{amount} sent to {to} (test mode — no real money moved)',
     'worker.wallet.available': 'Available to withdraw',
     'worker.wallet.pending': '+ {amount} secured on jobs you are doing — it arrives here when each is confirmed.',
     'worker.wallet.withdrawing': 'Withdrawing…',
@@ -308,7 +307,6 @@ export const worker = {
     'worker.wallet.empty': 'Nothing yet. When an employer confirms a job you did, its pay lands here.',
     'worker.wallet.withdrawnTo': 'Withdrawn to {bank}',
     'worker.wallet.yourBank': 'your bank',
-    'worker.wallet.testMode': 'test mode',
 
     /* ---- WorkerProfile ---- */
     'worker.profile.ladder': 'My opportunity ladder',
@@ -618,7 +616,6 @@ export const worker = {
     'worker.review.stars_other': 'Izinkanyezi ezingu-{count}',
 
     'worker.wallet.sent': '{amount} ithunyelwe ku-{to}',
-    'worker.wallet.sentTest': '{amount} ithunyelwe ku-{to} (imodi yokuhlola — ayikho imali yangempela edlulisiwe)',
     'worker.wallet.available': 'Ongakukhipha',
     'worker.wallet.pending': '+ {amount} evikelwe emisebenzini oyenzayo — ifika lapha uma ngamunye uqinisekisiwe.',
     'worker.wallet.withdrawing': 'Iyakhipha…',
@@ -629,7 +626,6 @@ export const worker = {
     'worker.wallet.empty': 'Akukho okwamanje. Uma umqashi eqinisekisa umsebenzi owenzile, inkokhelo yawo ifika lapha.',
     'worker.wallet.withdrawnTo': 'Kukhishelwe ku-{bank}',
     'worker.wallet.yourBank': 'ibhange lakho',
-    'worker.wallet.testMode': 'imodi yokuhlola',
 
     'worker.profile.ladder': 'Isitebhisi sami samathuba',
     'worker.profile.dataOn': 'Kuvuliwe — izithombe ezilula, idatha encane',
@@ -938,7 +934,6 @@ export const worker = {
     'worker.review.stars_other': 'Iinkwenkwezi ezingu-{count}',
 
     'worker.wallet.sent': '{amount} ithunyelwe ku-{to}',
-    'worker.wallet.sentTest': '{amount} ithunyelwe ku-{to} (imowudi yovavanyo — akukho mali yokwenene ishukumileyo)',
     'worker.wallet.available': 'Onokukukhupha',
     'worker.wallet.pending': '+ {amount} ekhuselweyo kwimisebenzi oyenzayo — ifika apha xa nganye iqinisekisiwe.',
     'worker.wallet.withdrawing': 'Iyakhupha…',
@@ -949,7 +944,6 @@ export const worker = {
     'worker.wallet.empty': 'Akukho nto okwangoku. Xa umqeshi eqinisekisa umsebenzi owenzileyo, intlawulo yawo ifika apha.',
     'worker.wallet.withdrawnTo': 'Ikhutshelwe ku-{bank}',
     'worker.wallet.yourBank': 'ibhanki yakho',
-    'worker.wallet.testMode': 'imowudi yovavanyo',
 
     'worker.profile.ladder': 'Ileli yam yamathuba',
     'worker.profile.dataOn': 'Ivuliwe — imifanekiso elula, idatha encinci',
@@ -1258,7 +1252,6 @@ export const worker = {
     'worker.review.stars_other': 'Dinaledi tse {count}',
 
     'worker.wallet.sent': '{amount} e rometswe ho {to}',
-    'worker.wallet.sentTest': '{amount} e rometswe ho {to} (mokgwa wa teko — ha ho tjhelete ya nnete e tsamaileng)',
     'worker.wallet.available': 'E ka ntshwang',
     'worker.wallet.pending': '+ {amount} e sireleditswe mesebetsing eo o e etsang — e fihla mona ha o mong le o mong o netefatswa.',
     'worker.wallet.withdrawing': 'E a ntsha…',
@@ -1269,7 +1262,6 @@ export const worker = {
     'worker.wallet.empty': 'Ha ho letho hajwale. Ha mohiri a netefatsa mosebetsi oo o o entseng, tefo ya wona e fihla mona.',
     'worker.wallet.withdrawnTo': 'E ntshetswe ho {bank}',
     'worker.wallet.yourBank': 'banka ya hao',
-    'worker.wallet.testMode': 'mokgwa wa teko',
 
     'worker.profile.ladder': 'Lere la ka la menyetla',
     'worker.profile.dataOn': 'E butswe — ditshwantsho tse bobebe, data e nyane',
@@ -1578,7 +1570,6 @@ export const worker = {
     'worker.review.stars_other': '{count} sterre',
 
     'worker.wallet.sent': '{amount} gestuur na {to}',
-    'worker.wallet.sentTest': '{amount} gestuur na {to} (toetsmodus — geen regte geld het geskuif nie)',
     'worker.wallet.available': 'Beskikbaar om te onttrek',
     'worker.wallet.pending': '+ {amount} verseker op werk wat jy doen — dit kom hier aan wanneer elkeen bevestig is.',
     'worker.wallet.withdrawing': 'Onttrek…',
@@ -1589,7 +1580,6 @@ export const worker = {
     'worker.wallet.empty': 'Nog niks nie. Wanneer ’n werkgewer ’n werk bevestig wat jy gedoen het, kom die betaling hier aan.',
     'worker.wallet.withdrawnTo': 'Onttrek na {bank}',
     'worker.wallet.yourBank': 'jou bank',
-    'worker.wallet.testMode': 'toetsmodus',
 
     'worker.profile.ladder': 'My geleentheidsleer',
     'worker.profile.dataOn': 'Aan — ligter prente, minder data',

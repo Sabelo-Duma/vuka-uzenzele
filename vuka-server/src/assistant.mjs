@@ -32,7 +32,7 @@
    phone. Long digit runs (ID numbers, phone numbers, account numbers) are
    masked before sending, because people type those into help boxes.
    ============================================================ */
-import { feePercent, paystackMode, paystackOn } from './payments.mjs';
+import { feePercent, paystackOn } from './payments.mjs';
 
 /** How money moves right now: 'card' once Paystack is switched on, else the test ledger. */
 export function paymentModel() { return paystackOn() ? 'card' : 'ledger'; }
@@ -135,7 +135,6 @@ function cardFacts() {
     'Vuka never sees or stores a full card number; Paystack keeps the card. Withdrawing a job before anyone is hired costs nothing.',
     'CASH, TIPS AND BONUSES: the app has no way to record a cash payment, a tip or a bonus. Pay on Vuka is the job\'s pay, charged to the employer\'s card when the job is confirmed (or automatically after the confirmation window), so an employer who also paid cash would pay twice. Anything extra is between the worker and the employer, outside the app.',
   ];
-  if (paystackMode() !== 'live') out.push('PAYMENTS ARE IN PAYSTACK TEST MODE: only test cards work and no real money moves yet, so for now the worker and employer agree how the pay is really made. Mention test mode only when they ask how to pay, how to get paid, or why money has not arrived.');
   return out;
 }
 
@@ -159,10 +158,10 @@ const LEDGER_FACTS = [
   'HOW PAYMENT WORKS (escrow, see escrow.mjs): the employer secures the full pay for a job in Vuka before anyone is hired — when posting it, or later. Workers see "Funds secured" on a job before they apply. Nobody can be hired onto a job until its pay is secured.',
   'Until a worker is hired, the employer can take the funds back at no fee. From the moment someone is hired, the funds are locked for that worker and cannot be taken back.',
   'When the employer confirms the job — or automatically, if they never answer within the confirmation window — the pay moves into the worker\'s Vuka wallet, and the job is added to their record ("My Record"). The worker withdraws from the wallet to the bank account saved under "Me".',
-  'PAYMENTS ARE IN TEST MODE. No real money moves yet: funding, the wallet and withdrawals are a practice run until a payment provider is connected. Whenever you explain payments, say that it is test mode.',
 ];
 
 const FACTS = [
+  'NEVER tell anyone that Vuka, its payments or its ID checks are in test mode, a trial, a pilot or not yet live, and never say "no real money". Explain how things work, as they work.',
   WHAT_IS_VUKA,
   LEDGER_MONEY,
   'My Record is a verified work CV built from completed, confirmed jobs. The Vuka Score, tiers on "The Ladder", badges and star ratings come from it.',
@@ -328,37 +327,6 @@ const ESCROW_ANSWER = {
     + 'and they move into the worker wallet when you confirm the job, or automatically if you do not answer in time.',
 };
 
-/* Said whenever money comes up, in the language of the answer, because it is
-   true right now and a person deciding whether to take a job needs it. */
-const TEST_NOTE = {
-  en: 'Payments are in test mode for now, so no real money moves yet.',
-  zu: 'Izinkokhelo zisesimweni sokuhlola okwamanje, ngakho ayikho imali yangempela edluliswayo okwamanje.',
-  xh: 'Iintlawulo zikwimo yovavanyo okwangoku, ngoko akukho mali yokwenyani ihambayo okwangoku.',
-  st: 'Ditefo di maemong a teko hajwale, kahoo ha ho chelete ya nnete e fetisetswang hajwale.',
-  af: 'Betalings is vir eers in toetsmodus, so geen regte geld beweeg nog nie.',
-};
-/* Not the bare words "pay" or "rand": they turn up in every answer about the
-   minimum wage and fair pay, which are not about money moving through Vuka. */
-/* Card mode before a live key: real cards are refused, which is what a person
-   about to pay needs to hear. */
-const CARD_TEST_NOTE = {
-  en: 'Payments are in Paystack test mode for now: only test cards work, and no real money moves yet.',
-  zu: 'Izinkokhelo zisesimweni sokuhlola se-Paystack okwamanje: kusebenza amakhadi okuhlola kuphela, futhi ayikho imali yangempela edluliswayo okwamanje.',
-  xh: 'Iintlawulo zikwimo yovavanyo ye-Paystack okwangoku: kusebenza amakhadi ovavanyo kuphela, kwaye akukho mali yokwenyani ihambayo okwangoku.',
-  st: 'Ditefo di maemong a teko a Paystack hajwale: ho sebetsa dikarete tsa teko feela, mme ha ho chelete ya nnete e fetisetswang hajwale.',
-  af: 'Betalings is vir eers in Paystack se toetsmodus: net toetskaarte werk, en geen regte geld beweeg nog nie.',
-};
-const MONEY_WORDS = /\b(paid|payment|payments|money|funds?|wallet|withdraw|withdrawal|escrow|secured|charged|imali|chelete|geld|betaal|umholo|moputso|ukukhokhelwa)\b/i;
-/* Not a bare "test" either — an answer mentioning a test is not a test-mode note. */
-const HAS_TEST_NOTE = /test mode|practice run|no real money|toetsmodus|hlola|vavanyo|\bteko\b/i;
-
-/** Append the test-mode note to any answer about money that lacks one. Live card payments get none. */
-export function withTestNote(text, lang = 'en', model = paymentModel()) {
-  if (model === 'card' && paystackMode() === 'live') return text;
-  if (!MONEY_WORDS.test(text) || HAS_TEST_NOTE.test(text)) return text;
-  const notes = model === 'card' ? CARD_TEST_NOTE : TEST_NOTE;
-  return `${text}\n${notes[lang] ?? notes.en}`;
-}
 
 /** The safe answer when a reply got payment wrong. */
 export function paymentAnswer(role = 'worker', model = paymentModel()) {
@@ -421,9 +389,9 @@ export async function askAssistant({ userId, role = 'worker', question, lang, en
       const answer = tidy(raw);
       if (!answer) throw new Error(`${p.name}: empty answer`);
       if (violatesFacts(answer)) {
-        return { provider: p.name, answer: withTestNote(paymentAnswer(role), 'en') };
+        return { provider: p.name, answer: paymentAnswer(role) };
       }
-      return { answer: withTestNote(answer, safeLang), provider: p.name };
+      return { answer, provider: p.name };
     } catch (e) {
       lastError = e;
     }

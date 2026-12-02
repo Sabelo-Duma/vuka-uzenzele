@@ -59,7 +59,6 @@ function Updated() {
 export function PrivacySheet({ onClose }: { onClose: () => void }) {
   const pay = usePaymentsConfig();
   const card = isCardMode(pay);
-  const testing = pay?.mode !== 'live';
   return (
     <Sheet title="Privacy & your data" onClose={onClose}>
       <h3 className="font-display text-title font-extrabold text-ink tracking-tight m-0">Privacy &amp; your data<span className="text-brand">.</span></h3>
@@ -107,7 +106,7 @@ export function PrivacySheet({ onClose }: { onClose: () => void }) {
         app can only ever display something like "Capitec •••• 4321".
         {card
           ? <> To pay you, your name, bank and account number are passed to Paystack, our payment
-            provider, which pays your earnings into that account.{testing && ' Payments are in test mode: only test cards work, and no real money moves yet.'}</>
+            provider, which pays your earnings into that account.</>
           : <> In-app payments are in test mode: no real money moves through Vuka yet, and until they
             are switched on, payment for a job is arranged directly between you and the employer.</>}
       </P>
