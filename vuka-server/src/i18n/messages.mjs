@@ -91,7 +91,7 @@ export const MESSAGES = [
   'That push endpoint is not valid.',
   'That push subscription is missing its encryption keys.',
   'Msizi needs a moment. Try again in a minute.',
-  'Msizi is not available yet.',
+  'Msizi is not available on this account.',
   'This page is not available.',
   'Ask a question first.',
   'Msizi is answering from its own notes only.',

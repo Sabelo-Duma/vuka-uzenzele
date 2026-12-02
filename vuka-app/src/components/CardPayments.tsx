@@ -34,18 +34,6 @@ function goToPaystack(url: string, back: Back) {
   window.location.assign(url);
 }
 
-/** Said under every card-payment screen while the keys are Paystack's test keys. */
-export function PaystackTestNote({ mode, className = '' }: { mode?: string; className?: string }) {
-  const t = useT();
-  if (mode !== 'test') return null;
-  return (
-    <p className={`flex gap-2 items-start rounded-2xl border border-line bg-info-soft px-3.5 py-2.5 text-small text-ink leading-snug ${className}`}>
-      <Icon name="alert" size={16} />
-      <span><BoldText text={t('common.pay.testMode')} /></span>
-    </p>
-  );
-}
-
 /** Add (or replace) the employer's card. */
 export function AddCardSheet({ backTo, onClose }: { backTo: string; onClose: () => void }) {
   const t = useT();
@@ -82,7 +70,6 @@ export function AddCardSheet({ backTo, onClose }: { backTo: string; onClose: () 
       <Button block icon="lock" disabled={busy || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())} onClick={go}>
         {busy ? t('common.pay.opening') : t('common.pay.continue')}
       </Button>
-      <PaystackTestNote mode={cfg?.mode} className="mt-4" />
     </Sheet>
   );
 }
@@ -162,7 +149,6 @@ export function CardPayPanel({ gig, hired, onAddCard }: { gig: Gig; hired?: Appl
           )}
         </div>
       )}
-      <PaystackTestNote mode={cfg?.mode} className="mt-3" />
     </div>
   );
 }

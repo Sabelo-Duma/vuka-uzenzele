@@ -742,14 +742,15 @@ async function run() {
     }
 
     ok((await api('POST', '/assistant/ask', { body: { question: 'hi' } })).status === 401, 'assistant requires auth');
-    // Msizi, text and voice, for everyone.
+    // Msizi's text for everyone; its voice for the owner only (2026-12-02).
     ok(wReg.json.user?.features?.msizi === true && wReg.json.user?.features?.msiziVoice === true, 'the owner account has Msizi and its voice');
     const otherMe = (await api('GET', '/auth/me', { token: eTok })).json?.user?.features;
-    ok(otherMe?.msizi === true && otherMe?.msiziVoice === true && otherMe?.owner === false, 'every other account has Msizi with its voice, but not the owner pages');
+    ok(otherMe?.msizi === true && otherMe?.msiziVoice === false && otherMe?.owner === false, 'every other account has Msizi in writing, without the voice or the owner pages');
     const forOthers = await api('POST', '/assistant/ask', { token: eTok, body: { question: 'how do I post a job?' } });
     ok(forOthers.status !== 403, 'and the server lets them ask', String(forOthers.status));
-    ok((await api('POST', '/assistant/voice/check', { token: eTok, body: { texts: ['Hello.'] } })).status !== 403, 'anyone can ask whether an answer can be read aloud');
-    ok((await api('POST', '/assistant/voice', { token: eTok, body: { text: 'Hello.' } })).status !== 403, 'and have it read aloud');
+    ok((await api('POST', '/assistant/voice/check', { token: eTok, body: { texts: ['Hello.'] } })).status === 403, 'another account cannot have answers read aloud');
+    ok((await api('POST', '/assistant/voice/check', { token: wReg.json.token, body: { texts: ['Hello.'] } })).status !== 403, 'the owner still can');
+    ok((await api('POST', '/assistant/voice', { token: eTok, body: { text: 'Hello.' } })).status === 403, 'nor fetch the voice directly');
     ok((await api('POST', '/assistant/ask', { token: wTok, body: { question: '  ' } })).status === 400, 'empty question rejected');
     const off = await api('POST', '/assistant/ask', { token: wTok, body: { question: 'can I bring my child to a job?', lang: 'en' } });
     ok(off.status === 503 && off.json?.reason === 'not_configured', 'with no key, it says so rather than failing');
@@ -763,11 +764,6 @@ async function run() {
     ok(A.violatesFacts('Even after you are hired, the employer can take the money back.'), 'a late reversal claim is caught');
     ok(!A.violatesFacts('Once you are hired the funds are locked and cannot be taken back.'), 'the true statement about locking is not');
     ok(!A.violatesFacts('The employer secures the pay before hiring and it goes to your wallet.'), 'the escrow description is not');
-    ok(/test mode/.test(A.withTestNote('Your pay goes to your wallet.', 'en')), 'a money answer gets the test-mode note');
-    ok(/sokuhlola/.test(A.withTestNote('Imali yakho iya ku-wallet.', 'zu')), 'in the language of the answer');
-    ok(A.withTestNote(A.withTestNote('Imali yakho iya ku-wallet.', 'zu'), 'zu').split('sokuhlola').length === 2, 'and never twice in isiZulu either');
-    ok(A.withTestNote('Payments are in test mode. Your pay goes to your wallet.', 'en').split('test mode').length === 2, 'and never twice');
-    ok(A.withTestNote('Meet in daylight.', 'en') === 'Meet in daylight.', 'answers not about money are untouched');
     // Off-topic questions are refused by the app, not answered by the model.
     ok(A.isOffTopic('OFFTOPIC') && A.isOffTopic('**OFFTOPIC**') && A.isOffTopic('Off-topic.') && A.isOffTopic('<think>x</think>OFFTOPIC'),
       'the model\'s off-topic signal is recognised however it is dressed');
@@ -777,10 +773,8 @@ async function run() {
     ok(A.violatesFacts('The employer can cancel after hiring and get a refund.'), '"after hiring … cancel … refund" is caught');
     ok(A.violatesFacts('After you hire, you can take the funds back.'), '"after you hire … take the funds back" is caught');
     ok(!A.violatesFacts('After you hire someone the funds are locked and you cannot take them back.'), 'the true locked statement still passes');
-    ok(A.withTestNote('The minimum wage is R30.23 an hour, so this job is fair pay.', 'en').indexOf('test mode') === -1,
-      'a fair-pay answer is not given a payments note');
-    ok(/test mode/.test(A.withTestNote('There is a test you can take. Your wallet shows your balance.', 'en')),
-      'the word "test" alone does not count as a test-mode note');
+    ok(!A.factsFor('card').some((f) => /^PAYMENTS ARE IN|practice run/.test(f)) && !A.factsFor('ledger').some((f) => /^PAYMENTS ARE IN|practice run/.test(f)),
+      'Msizi is never told to say payments are in test mode');
     ok(A.tidy('You start on 🌱 New, then 🥉 Trusted.') === 'You start on New, then Trusted.', 'emoji are taken out of AI answers');
     // Off-topic: the model's own kind no is kept, the marker is not.
     ok(A.offTopicReply('OFFTOPIC: I can\'t help with the weather, sorry. I can help you find work or get paid on Vuka.') === 'I can\'t help with the weather, sorry. I can help you find work or get paid on Vuka.', 'an off-topic reply keeps the model\'s own words, without the marker');

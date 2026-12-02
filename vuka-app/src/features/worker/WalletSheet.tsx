@@ -16,7 +16,6 @@ import { api, type CardWallet, type Wallet } from '../../lib/api';
 import { money } from '../../lib/format';
 import { useApp } from '../../store/appStore';
 import { Button, Sheet } from '../../components/ui';
-import { TestModeNote } from '../../components/Funding';
 import { useLanguage, useT } from '../../providers/LanguageProvider';
 import { langMeta } from '../../i18n';
 import { fill } from './fill';
@@ -39,7 +38,7 @@ export function WalletSheet({ onClose, onNeedBank }: { onClose: () => void; onNe
     setBusy(true);
     try {
       const out = await api.withdrawWallet();
-      toast(t(out.mode === 'test' ? 'worker.wallet.sentTest' : 'worker.wallet.sent', { amount: money(out.amount), to: out.to }));
+      toast(t('worker.wallet.sent', { amount: money(out.amount), to: out.to }));
       await load();
     } catch (e) {
       const err = e as { message: string; reason?: string };
@@ -56,7 +55,6 @@ export function WalletSheet({ onClose, onNeedBank }: { onClose: () => void; onNe
 
   return (
     <Sheet title={t('worker.myWallet')} onClose={onClose}>
-      {wallet?.mode !== 'live' && <TestModeNote className="mb-4" />}
 
       {error && <p className="text-small text-danger mb-3">{error}</p>}
 
@@ -92,7 +90,6 @@ export function WalletSheet({ onClose, onNeedBank }: { onClose: () => void; onNe
               </div>
               <div className="text-micro text-dim">
                 {new Date(e.at).toLocaleDateString(langMeta(lang).tag, { day: 'numeric', month: 'short', year: 'numeric' })}
-                {e.testMode ? ` · ${t('worker.wallet.testMode')}` : ''}
               </div>
             </div>
             <b className={`font-mono tnum text-small shrink-0 ${e.amount > 0 ? 'text-verified' : 'text-ink'}`}>

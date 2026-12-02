@@ -36,8 +36,7 @@ export const msiziXh: MsiziLang = {
       body:
         'NdinguMsizi — "umsizi" lithetha umncedisi. Ndiphendula imibuzo malunga nendlela iVuka esebenza ngayo.\n'
         + 'Uninzi lweempendulo zam lubhaliwe kwaye luhlolwe ngokuchasene nendlela le app eziphatha ngayo ngokwenene. Xa umbuzo ungaphendulwanga zezo, ndisebenzisa i-AI ukuphendula ndisuka kwezo mpendulo zihloliweyo, kwaye ezo mpendulo ndiyazimakisha ukuze ubone. Ukuba andiyazi into, ndiya kutsho kunokuba ndiyiqambe.\n'
-        + 'Ndingakufundela irekhodi lakho — amanqaku akho, inqanaba lakho, imisebenzi yakho, izicelo zakho — kuba sele likwifowuni yakho. Andikwazi ukukufakela izicelo zemisebenzi, ukuqesha nabani na, okanye ukuchukumisa iinkcukacha zakho zebhanki. Ezo zihlala ziyisigqibo sakho, rhoqo.\n'
-        + 'Ungandibhalela okanye ucofe imayikrofoni uthethe.',
+        + 'Ndingakufundela irekhodi lakho — amanqaku akho, inqanaba lakho, imisebenzi yakho, izicelo zakho — kuba sele likwifowuni yakho. Andikwazi ukukufakela izicelo zemisebenzi, ukuqesha nabani na, okanye ukuchukumisa iinkcukacha zakho zebhanki. Ezo zihlala ziyisigqibo sakho, rhoqo.',
     },
     'msizi-languages': {
       title: 'Ukuthetha noMsizi ngolwimi lwakho',
@@ -45,8 +44,7 @@ export const msiziXh: MsiziLang = {
       keywords: ['ulwimi', 'iilwimi', 'isixhosa', 'isizulu', 'thetha', 'guqulela'],
       body:
         'Ungandibuza imibuzo ngesiZulu, ngesiXhosa, ngesiSotho, ngesiBhulu okanye ngesiNgesi, kwaye ndiya kuwaqonda amagama aqhelekileyo kuzo zonke.\n'
-        + 'Ndiphendula ngolwimi i-app esetelwe kulo. Iimpendulo zam ziguqulelwe ngenyameko, kodwa azikahlolwa sisithethi solwimi lweenkobe, ngoko ukuba kukho into efundeka ingalunganga, nceda usixelele kwisikrini esithi Ulwimi.\n'
-        + 'Ukuthetha ngokuvakalayo kuxhomekeke kulwimi lwakho nakwifowuni yakho. NgesiNgesi nangesiBhulu ndingakumamela kwiifowuni ezininzi. Amazwi esiZulu, esiXhosa nesiSotho uninzi lwawo alukabikho kwiifowuni, ngoko kwezo lwimi ndingakwazi ukuphendula ngokubhala kuphela. Ukuba eyakho ayikwazi ulwimi lwakho, ndiya kukuxelela kwisikrini endaweni yokuthula ndingenzi nto.',
+        + 'Ndiphendula ngolwimi i-app esetelwe kulo. Ukuba kukho into efundeka ingalunganga, nceda usixelele kwisikrini esithi Ulwimi.',
     },
     'how-to-start': {
       title: 'Ukuqalisa',
@@ -285,15 +283,14 @@ export const msiziXh: MsiziLang = {
     'how-payment-works': {
       title: 'Indlela ohlawulwa ngayo',
       asks: ['Ndihlawulwa njani?', 'Ingaba iVuka iyayigcina imali yam?', 'Ndiyifumana nini imali yam?', 'Ndiba-paid njani?'],
-      keywords: ['hlawulwa', 'intlawulo', 'imali', 'umvuzo', 'ibhanki', 'ikhadi', 'bank', 'card', 'paystack', 'paid', 'eft'],
+      keywords: ['hlawulwa', 'intlawulo', 'imali', 'umvuzo', 'ibhanki', 'ikhadi', 'bank', 'card', 'paystack', 'paid', 'eft', 'imali yokwenyani', 'real money'],
       body:
         'Uhlawulwa ngqo kwiakhawunti yakho yebhanki, ngePaystack, inkampani yeentlawulo esetyenziswa yiVuka. Imali ayidluli kwiakhawunti yeVuka ngokwayo.\n'
         + '• Ngaphambi kokuba umqeshi aqeshe nabani na, kufuneka afake ikhadi. Akukho nto itsalwayo ngomsebenzi ngelo xesha.\n'
         + '• Xa umqeshi eqinisekisa umsebenzi wakho ogqityiweyo — okanye ngokuzenzekelayo, xa kudlule {autoReleaseHours} uphawule ukuba ugqityiwe, ukuba akaze aphendule — imali itsalwa kwikhadi lakhe, kwaye umvuzo wakho wonke uthunyelwa kwiakhawunti yakho yebhanki.\n'
         + '• Faka iinkcukacha zakho zebhanki phantsi kuka-Mna, emva koko Fumana intlawulo. Ukuba azikho xa umsebenzi uqinisekiswa, umvuzo wakho uyalinda, uze uthunyelwe kwakamsinya nje xa uzifakile.\n'
         + 'Phantsi kuka-Mna, emva koko Umvuzo wam, ungabona oko sele kuhlawulwe nayo nayiphi na into esalindileyo.\n'
-        + 'Ukuba intlawulo iyasilela okanye umqeshi akakuhlawuli, kuxele. Yiyo kanye loo nto ingxelo yokhuseleko ekhoyo.\n'
-        + '{testModeNote}',
+        + 'Ukuba intlawulo iyasilela okanye umqeshi akakuhlawuli, kuxele. Yiyo kanye loo nto ingxelo yokhuseleko ekhoyo.',
     },
     'funds-secured': {
       title: 'Ingaba umvuzo uqinisekisiwe?',
@@ -303,8 +300,7 @@ export const msiziXh: MsiziLang = {
         'Wonke umqeshi kufuneka afake ikhadi ngaphambi kokuba aqeshe nabani na, kwaye ikhadi liyahlolwa xa elifaka. Ngoko kukho indlela yokukuhlawula ukususela ekuqaleni.\n'
         + '• Imali itsalwa kwikhadi xa umsebenzi uqinisekiswa — okanye ngokuzenzekelayo, xa kudlule {autoReleaseHours} uphawule ukuba ugqityiwe, ukuba umqeshi akaze aphendule. Ukuthula akuyinqandi.\n'
         + '• Ukuqeshwa akunakurhoxiswa kwi-app, ngoko umqeshi akanakukukhupha emsebenzini ukuze angahlawuli.\n'
-        + 'Into ikhadi elingenakuyithembisa kukuba imali iya kubakho ngaloo mini. Ukuba ukutsalwa kwemali kuyasilela, umqeshi uyacelwa ukuba ahlawule, kwaye ungayibona intlawulo kumsebenzi. Ukuba akahlawuli nangoko, kuxele.\n'
-        + '{testModeNote}',
+        + 'Into ikhadi elingenakuyithembisa kukuba imali iya kubakho ngaloo mini. Ukuba ukutsalwa kwemali kuyasilela, umqeshi uyacelwa ukuba ahlawule, kwaye ungayibona intlawulo kumsebenzi. Ukuba akahlawuli nangoko, kuxele.',
     },
     'wallet-withdraw': {
       title: 'Uya phi umvuzo wakho',
@@ -315,17 +311,7 @@ export const msiziXh: MsiziLang = {
         + '• Iinkcukacha zakho zebhanki zifakwa phantsi kuka-Mna, emva koko Fumana intlawulo. Zifake ngaphambi komsebenzi wakho wokuqala, ukuze kungabikho nto ilindayo.\n'
         + '• Mna, emva koko Umvuzo wam, ubonisa umsebenzi ngamnye, oko uhlawulwe kona, nayo nayiphi na into esalindileyo.\n'
         + 'IPaystack ithumela umvuzo ebhankini yakho ngokwexesha layo eliqhelekileyo lokuhlawula, emva koko ibhanki yakho iyawubonisa. Ukuba awukafiki emva kweentsuku ezimbalwa zokusebenza, kuxele phantsi kuka-Mna.\n'
-        + 'Ndibuze uthi "ndihlawulwe malini" ndiya kukufundela.\n'
-        + '{testModeNote}',
-    },
-    'test-mode': {
-      title: 'Kuthetha ukuthini imowudi yovavanyo',
-      asks: ['Yintoni imowudi yovavanyo?', 'Ingaba le yimali yokwenene?', 'Kutheni kusithiwa imowudi yovavanyo?', 'Yintoni i-test mode?'],
-      keywords: ['imowudi yovavanyo', 'uvavanyo', 'imali yokwenene', 'ikhadi lovavanyo', 'test mode', 'test card'],
-      body:
-        'Ngelixa iVuka isavavanywa, iintlawulo zisebenza kwimowudi yovavanyo yePaystack. Yonke into isebenza ngendlela eya kusebenza ngayo ngokwenene — ikhadi, ukutsalwa kwemali xa umsebenzi ugqityiwe, umvuzo oya ebhankini yomsebenzi — kodwa kwamkelwa amakhadi ovavanyo kuphela, kwaye akukho mali yokwenene ihambayo.\n'
-        + 'Ngoko okwangoku, vumelana nomnye umntu ngendlela umvuzo oya kuhlawulwa ngayo ngokwenene, ngaphambi kokuba umsebenzi uqale. Yonke enye into — irekhodi lakho, ulinganiso, amanqanaba neebheji — yeyokwenene kwaye iyabalwa.\n'
-        + 'Xa iintlawulo zokwenene ziqala, imowudi yovavanyo iya kunyamalala kwezi zikrini.',
+        + 'Ndibuze uthi "ndihlawulwe malini" ndiya kukufundela.',
     },
     'employer-fund-job': {
       title: 'Ukuhlawulela umsebenzi',
@@ -338,8 +324,7 @@ export const msiziXh: MsiziLang = {
         + '• Ukuba umsebenzi akakafaki iinkcukacha zebhanki, ukutsalwa kwemali kuyalinda de azifake.\n'
         + '• Ukurhoxisa umsebenzi ngaphambi kokuba kuqeshwe mntu akubizi nto.\n'
         + 'Umsebenzi oqeshelwe umntu awunakurhoxiswa kwi-app. Thumela umyalezo kumsebenzi nisombulule, uze uxele phantsi kuka-Mna ukuba kukho into engalunganga.\n'
-        + 'IVuka ayiyiboni inombolo yekhadi lakho iphela; igcinwa yiPaystack.\n'
-        + '{testModeNote}',
+        + 'IVuka ayiyiboni inombolo yekhadi lakho iphela; igcinwa yiPaystack.',
     },
     'get-more-work': {
       title: 'Ukufumana imisebenzi emininzi',
@@ -430,8 +415,7 @@ export const msiziXh: MsiziLang = {
         'Xa umsebenzi ephawula umsebenzi ugqityiwe ufumana isaziso. Sivule, uqinisekise umsebenzi, uze umlinganise ngeenkwenkwezi ezintlanu ngophononongo olufutshane.\n'
         + 'Nceda ukwenze ngokukhawuleza. Kuwe kukucofa kanye; kuye kukubhalwa kwirekhodi lakhe okuvula inqanaba elilandelayo nohlobo olulandelayo lomsebenzi.\n'
         + 'Ukuba kudlule {autoReleaseHours} ungaqinisekisanga, umsebenzi ubalelwa umsebenzi ngokuzenzekelayo, ngaphandle kolinganiso. Uphononongo lwakho yinxalenye elahlekayo, kwaye olo phononongo yeyona nto ixabisekileyo onokuyinika umntu owakha imbali yakhe yokuqala yomsebenzi.\n'
-        + 'Ukuqinisekisa kukwatsala imali kwikhadi lakho: umvuzo uya ngqo ebhankini yomsebenzi, kunye nomrhumo weVuka we-{feePercent}.\n'
-        + '{testModeNote}',
+        + 'Ukuqinisekisa kukwatsala imali kwikhadi lakho: umvuzo uya ngqo ebhankini yomsebenzi, kunye nomrhumo weVuka we-{feePercent}.',
     },
     'employer-cost': {
       title: 'Oko kubiza umqeshi',
@@ -439,8 +423,7 @@ export const msiziXh: MsiziLang = {
       keywords: ['ikhomishini', 'ixabiso', 'umrhumo', 'ipesenti', 'simahla', 'umqeshi', 'fee', 'commission', 'percentage'],
       body:
         'Ukufaka umsebenzi nokuqesha simahla. Xa umsebenzi ugqityiwe, kwikhadi lakho kutsalwa umvuzo womsebenzi kunye nomrhumo weVuka we-{feePercent} womvuzo. Umsebenzi ufumana umvuzo wonke; umrhumo yiwo ogcina iVuka iqhubeka.\n'
-        + 'Imali iyonke oya kuyihlawula iboniswa kumsebenzi ngaphambi kokuba uqeshe.\n'
-        + '{testModeNote}',
+        + 'Imali iyonke oya kuyihlawula iboniswa kumsebenzi ngaphambi kokuba uqeshe.',
     },
     'is-it-safe': {
       title: 'Ukuhlala ukhuselekile',
@@ -609,7 +592,6 @@ export const msiziXh: MsiziLang = {
     'fill.days_one': 'usuku olu-{count}',
     'fill.days_other': 'iintsuku ezi-{count}',
     'fill.listSep': ', ',
-    'fill.testMode': 'Iintlawulo zikwimowudi yovavanyo okwangoku: kusebenza amakhadi ovavanyo kuphela, kwaye akukho mali yokwenene ihambayo okwangoku.',
     'fill.feeUnknown': 'ipesenti encinci',
     'fill.cardCheckUnknown': 'isixa esincinci',
 
@@ -656,7 +638,6 @@ export const msiziXh: MsiziLang = {
     'wallet.empty': 'Isipaji sakho asinanto ngoku.',
     'wallet.pending': 'Enye i-{amount} ikhuselwe kwimisebenzi oyenzayo. Ifika xa ngamnye uqinisekisiwe.',
     'wallet.howLands': 'Intlawulo ifika apha xa umqeshi eqinisekisa umsebenzi owenzileyo.',
-    'wallet.test': 'Iintlawulo zikwimowudi yovavanyo okwangoku, ngoko akukho mali yokwenene ihambileyo.',
 
     'pay.loading': 'Iintlawulo zakho zisalayisha. Ndibuze kwakhona kungekudala, okanye uvule Mna, emva koko Umvuzo wam.',
     'pay.error': 'Andikwazanga ukufunda iintlawulo zakho ngoku. Vula Mna, emva koko Umvuzo wam, ukuze uzibone.',

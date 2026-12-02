@@ -27,7 +27,6 @@ export const msiziEn: MsiziLang = {
     'fill.days_one': '{count} day',
     'fill.days_other': '{count} days',
     'fill.listSep': ', ',
-    'fill.testMode': 'Payments are in test mode for now: only test cards work, and no real money moves yet.',
     'fill.feeUnknown': 'a small percentage',
     'fill.cardCheckUnknown': 'a small amount',
 
@@ -74,7 +73,6 @@ export const msiziEn: MsiziLang = {
     'wallet.empty': 'Your wallet is empty right now.',
     'wallet.pending': 'Another {amount} is secured on jobs you are doing. It arrives when each one is confirmed.',
     'wallet.howLands': 'Pay lands here when an employer confirms a job you did.',
-    'wallet.test': 'Payments are in test mode for now, so no real money has moved yet.',
 
     'pay.loading': 'Your payments are still loading. Ask me again in a moment, or open Me, then My pay.',
     'pay.error': 'I could not read your payments just now. Open Me, then My pay, to see them.',

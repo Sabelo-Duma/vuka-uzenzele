@@ -159,8 +159,6 @@ export function fill(text: string, ctx: MsiziContext): string {
   const lang = ctx.lang ?? 'en';
   const pay = ctx.payments;
   return text
-    /* A sentence on its own line, or nothing at all once payments are live. */
-    .replace(/\n?\{testModeNote\}/g, pay?.live ? '' : `\n${say(lang, 'fill.testMode')}`)
     .replace(/\{feePercent\}/g, pay ? `${pay.feePercent}%` : say(lang, 'fill.feeUnknown'))
     .replace(/\{cardCheck\}/g, pay ? money(pay.cardCheck) : say(lang, 'fill.cardCheckUnknown'))
     .replace(/\{minWage\}/g, money(ctx.minWage))
@@ -303,16 +301,14 @@ export const LIVE_INTENTS: LiveIntent[] = [
         const parts = [paid > 0 ? say(lang, 'pay.paid', { amount: money(paid) }) : say(lang, 'pay.none')];
         if (waiting > 0) parts.push(say(lang, 'pay.waiting', { amount: money(waiting) }));
         if (paid <= 0 && waiting <= 0) parts.push(say(lang, 'pay.howLands'));
-        if (!ctx.payments.live) parts.push(say(lang, 'fill.testMode'));
         return parts.join('\n');
       }
       if (ctx.wallet === undefined) return say(lang, 'wallet.loading');
       if (ctx.wallet === null) return say(lang, 'wallet.error');
-      const { balance, pending, mode } = ctx.wallet;
+      const { balance, pending } = ctx.wallet;
       const parts = [balance > 0 ? say(lang, 'wallet.balance', { amount: money(balance) }) : say(lang, 'wallet.empty')];
       if (pending > 0) parts.push(say(lang, 'wallet.pending', { amount: money(pending) }));
       if (balance <= 0 && pending <= 0) parts.push(say(lang, 'wallet.howLands'));
-      if (mode !== 'live') parts.push(say(lang, 'wallet.test'));
       return parts.join('\n');
     },
   },
