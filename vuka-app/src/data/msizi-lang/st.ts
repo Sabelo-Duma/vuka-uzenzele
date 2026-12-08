@@ -36,8 +36,7 @@ export const msiziSt: MsiziLang = {
       body:
         'Ke nna Msizi — “umsizi” e bolela mothusi. Ke araba dipotso tsa kamoo Vuka e sebetsang kateng.\n'
         + 'Boholo ba dikarabo tsa ka di ngotswe mme di hlahlobilwe kgahlanong le kamoo app ena e sebetsang kateng ka nnete. Ha potso e sa arabjwe ke tsona, ke sebedisa AI ho araba ho tswa dikarabong tseo tse hlahlobilweng, mme dikarabo tseo ke a di tshwaya hore o bone. Ha ke sa tsebe ho hong, ke tla bua jwalo ho ena le ho iqapela.\n'
-        + 'Nka o balla rekoto ya hao — score ya hao, boemo ba hao, mesebetsi ya hao, dikopo tsa hao — hobane seo se se se le mohaleng wa hao. Nke ke ka o etsetsa dikopo tsa mosebetsi, ka hira motho, kapa ka ama dintlha tsa hao tsa banka. Tseo di dula e le qeto ya hao, kamehla.\n'
-        + 'O ka nngolla kapa wa tobetsa maekrofounu wa bua.',
+        + 'Nka o balla rekoto ya hao — score ya hao, boemo ba hao, mesebetsi ya hao, dikopo tsa hao — hobane seo se se se le mohaleng wa hao. Nke ke ka o etsetsa dikopo tsa mosebetsi, ka hira motho, kapa ka ama dintlha tsa hao tsa banka. Tseo di dula e le qeto ya hao, kamehla.',
     },
     'msizi-languages': {
       title: 'Ho bua le Msizi ka puo ya hao',
@@ -45,8 +44,7 @@ export const msiziSt: MsiziLang = {
       keywords: ['puo', 'dipuo', 'sesotho', 'isizulu', 'isixhosa', 'afrikaans', 'senyesemane', 'bua'],
       body:
         'O ka mpotsa dipotso ka isiZulu, isiXhosa, Sesotho, Afrikaans kapa Senyesemane, mme ke tla utlwisisa mantswe a tlwaelehileng ho tsona kaofela.\n'
-        + 'Ke araba ka puo eo app e beilweng ho yona. Dikarabo tsa ka di fetoletswe ka hloko, empa ha di so hlahlojwe ke motho ya buang puo eo e le ya habo, kahoo haeba ho hong ho balehala hampe, ka kopo re bolelle skrineng sa Puo.\n'
-        + 'Ho bua ka lentswe ho itshetlehile ka puo ya hao le mohala wa hao. Ka Senyesemane le Afrikaans nka o mamela mehaleng e mengata. Mantswe a isiZulu, isiXhosa le Sesotho boholo ha a so be teng mehaleng, kahoo ka dipuo tseo nka nna ka kgona ho araba ka mongolo feela. Haeba mohala wa hao o sa kgone puo ya hao, ke tla o bolella skrineng ho ena le ho se etse letho ke kgutsitse.',
+        + 'Ke araba ka puo eo app e beilweng ho yona. Haeba ho hong ho balehala hampe, ka kopo re bolelle skrineng sa Puo.',
     },
     'how-to-start': {
       title: 'Ho qala',
@@ -285,15 +283,14 @@ export const msiziSt: MsiziLang = {
     'how-payment-works': {
       title: 'Kamoo o lefuwang kateng',
       asks: ['Ke lefuwa jwang?', 'Na Vuka e tshwara tjhelete ya ka?', 'Ke tla fumana tjhelete ya ka neng?', 'Tjhelete ya ka e kena bankeng jwang?'],
-      keywords: ['lefuwa', 'tefo', 'tjhelete', 'moputso', 'banka', 'karete', 'payment', 'bank', 'card', 'eft', 'paystack', 'wallet'],
+      keywords: ['lefuwa', 'tefo', 'tjhelete', 'moputso', 'banka', 'karete', 'payment', 'bank', 'card', 'eft', 'paystack', 'wallet', 'chelete ya nnete', 'real money'],
       body:
         'O lefuwa ka kotloloho akhaontong ya hao ya banka, ka Paystack, khampani ya ditefo eo Vuka e e sebedisang. Tjhelete ha e fete akhaontong ya Vuka ka boyona.\n'
         + '• Pele mohiri a ka hira motho, o tlameha ho kenya karete. Ha ho letho le lefiswang bakeng sa mosebetsi ka nako eo.\n'
         + '• Ha mohiri a netefatsa mosebetsi wa hao o phethilweng — kapa ka bowona, {autoReleaseHours} kamora hore o o tshwaye o phethilwe haeba a sa arabe — karete ya hae e a lefiswa mme moputso wa hao wohle o romelwa akhaontong ya hao ya banka.\n'
         + '• Kenya dintlha tsa hao tsa banka ka tlasa Nna, ebe Lefshwa. Haeba di le siyo ha mosebetsi o netefatswa, moputso wa hao o a ema mme o romelwa hang ha o di kenya.\n'
         + 'Ka tlasa Nna, ebe Moputso wa ka, o ka bona se seng se lefilwe le eng kapa eng e ntseng e emetse.\n'
-        + 'Haeba tefo e hloleha kapa mohiri a sa o lefe, tlaleha. Ke sona seo tlaleho ya polokeho e leng teng bakeng sa sona.\n'
-        + '{testModeNote}',
+        + 'Haeba tefo e hloleha kapa mohiri a sa o lefe, tlaleha. Ke sona seo tlaleho ya polokeho e leng teng bakeng sa sona.',
     },
     'funds-secured': {
       title: 'Na moputso o tiisitswe?',
@@ -303,8 +300,7 @@ export const msiziSt: MsiziLang = {
         'Mohiri e mong le e mong o tlameha ho kenya karete pele a ka hira motho, mme karete e a hlahlojwa ha a e kenya. Kahoo ho na le tsela ya ho o lefa ho tloha qalong.\n'
         + '• Karete e lefiswa ha mosebetsi o netefatswa — kapa ka bowona, {autoReleaseHours} kamora hore o o tshwaye o phethilwe, haeba mohiri a sa arabe. Ho kgutsa ha hae ha ho e emise.\n'
         + '• Ho hira motho ho ke ke ha hlakolwa ka hara app, kahoo mohiri a ke ke a o ntsha mosebetsing hore a se ke a lefa.\n'
-        + 'Seo karete e ke keng ya se tshepisa ke hore tjhelete e tla ba teng ka letsatsi leo. Haeba tefo e hloleha, mohiri o kopuwa ho lefa, mme o ka bona tefo eo mosebetsing. Haeba a ntse a sa lefe, tlaleha.\n'
-        + '{testModeNote}',
+        + 'Seo karete e ke keng ya se tshepisa ke hore tjhelete e tla ba teng ka letsatsi leo. Haeba tefo e hloleha, mohiri o kopuwa ho lefa, mme o ka bona tefo eo mosebetsing. Haeba a ntse a sa lefe, tlaleha.',
     },
     'wallet-withdraw': {
       title: 'Moo moputso wa hao o yang teng',
@@ -315,17 +311,7 @@ export const msiziSt: MsiziLang = {
         + '• Dintlha tsa hao tsa banka di kenngwa ka tlasa Nna, ebe Lefshwa. Di kenye pele ho mosebetsi wa hao wa pele, hore ho se be letho le tlamehang ho ema.\n'
         + '• Nna, ebe Moputso wa ka, e bontsha mosebetsi o mong le o mong, seo o se lefilweng, le eng kapa eng e ntseng e emetse.\n'
         + 'Paystack e romela moputso bankeng ya hao ka nako ya yona e tlwaelehileng ya ho lefa, ebe banka ya hao e a o bontsha. Haeba o so fihle kamora matsatsi a seng makae a mosebetsi, tlaleha ka tlasa Nna.\n'
-        + 'Mpotse “ke lefilwe bokae” mme ke tla o balla palo ya hao.\n'
-        + '{testModeNote}',
-    },
-    'test-mode': {
-      title: 'Mokgwa wa teko o bolela eng',
-      asks: ['Mokgwa wa teko ke eng?', 'Na ena ke tjhelete ya nnete?', 'Hobaneng e re test mode?', 'Karete ya teko ke eng?'],
-      keywords: ['mokgwa wa teko', 'test mode', 'teko', 'boikwetliso', 'tjhelete ya nnete', 'ha se nnete', 'karete ya teko', 'test card'],
-      body:
-        'Ha Vuka e ntse e lekwa, ditefo di sebetsa ka mokgwa wa teko wa Paystack. Tsohle di sebetsa kamoo di tla sebetsa kateng ka nnete — karete, ho lefiswa ha yona ha mosebetsi o phethilwe, moputso o yang bankeng ya mosebeletsi — empa ho amohelwa dikarete tsa teko feela, mme ha ho tjhelete ya nnete e tsamayang.\n'
-        + 'Kahoo hajwale, dumellanang le motho e mong kamoo moputso o tla lefuwa kateng ka nnete, pele mosebetsi o qala. Tse ding tsohle — rekoto ya hao, ditekanyetso, maemo le dibeche — ke tsa nnete mme di a bala.\n'
-        + 'Ha ditefo tsa nnete di qala, mokgwa wa teko o tla nyamela diskrineng tsena.',
+        + 'Mpotse “ke lefilwe bokae” mme ke tla o balla palo ya hao.',
     },
     'employer-fund-job': {
       title: 'Ho lefella mosebetsi',
@@ -338,8 +324,7 @@ export const msiziSt: MsiziLang = {
         + '• Haeba mosebeletsi a so kenye dintlha tsa hae tsa banka, tefo e a ema ho fihlela a di kenya.\n'
         + '• Ho hula mosebetsi pele motho a hirwa ha ho bitse letho.\n'
         + 'Mosebetsi oo motho a hirilweng ho ona o ke ke wa hlakolwa ka hara app. Romela mosebeletsi molaetsa ho rarolla taba, mme o tlalehe ka tlasa Nna haeba ho na le se sa lokang.\n'
-        + 'Vuka ha e bone nomoro yohle ya karete ya hao; e bolokwa ke Paystack.\n'
-        + '{testModeNote}',
+        + 'Vuka ha e bone nomoro yohle ya karete ya hao; e bolokwa ke Paystack.',
     },
     'get-more-work': {
       title: 'Ho fumana mesebetsi e mengata',
@@ -430,8 +415,7 @@ export const msiziSt: MsiziLang = {
         'Ha mosebeletsi a tshwaya mosebetsi o phethilwe o fumana tsebiso. E bule, netefatsa mosebetsi, mme o mo fe tekanyetso ho tse hlano le maikutlo a makgutshwane.\n'
         + 'Ka kopo etsa jwalo kapele. Ho wena ke ho tobetsa hanngwe; ho yena ke ho ngolwa rekotong ho mo bulelang boemo bo latelang le mofuta o latelang wa mosebetsi.\n'
         + 'Haeba o sa netefatse ka hara {autoReleaseHours}, mosebetsi o ngolwa ho mosebeletsi ka bowona, ntle le tekanyetso. Maikutlo a hao ke wona a lahlehang, mme maikutlo ao ke ntho ya bohlokwa ka ho fetisisa eo o ka e fang motho ya ntseng a haha nalane ya hae ya pele ya mosebetsi.\n'
-        + 'Ho netefatsa ho boetse ho lefisa karete ya hao: moputso o ya ka kotloloho bankeng ya mosebeletsi, hammoho le tefello ya Vuka ya {feePercent}.\n'
-        + '{testModeNote}',
+        + 'Ho netefatsa ho boetse ho lefisa karete ya hao: moputso o ya ka kotloloho bankeng ya mosebeletsi, hammoho le tefello ya Vuka ya {feePercent}.',
     },
     'employer-cost': {
       title: 'Seo mohiri a se lefang',
@@ -439,8 +423,7 @@ export const msiziSt: MsiziLang = {
       keywords: ['khomishene', 'tefello', 'theko', 'mahala', 'mohiri', 'phesente', 'lefiswa', 'fee', 'commission', 'percentage'],
       body:
         'Ho kenya mosebetsi le ho hira ke mahala. Ha mosebetsi o phethilwe, karete ya hao e lefiswa moputso wa mosebeletsi hammoho le tefello ya Vuka ya {feePercent} ya moputso. Mosebeletsi o fumana moputso wohle; tefello ke yona e bolokang Vuka e ntse e sebetsa.\n'
-        + 'Kakaretso eo o tla e lefa e bontshwa mosebetsing pele o hira.\n'
-        + '{testModeNote}',
+        + 'Kakaretso eo o tla e lefa e bontshwa mosebetsing pele o hira.',
     },
     'is-it-safe': {
       title: 'Ho dula o bolokehile',
@@ -601,7 +584,6 @@ export const msiziSt: MsiziLang = {
     'fill.days_one': 'letsatsi le le {count}',
     'fill.days_other': 'matsatsi a {count}',
     'fill.listSep': ', ',
-    'fill.testMode': 'Ditefo di ka mokgwa wa teko hajwale: ho sebetsa dikarete tsa teko feela, mme ha ho so be le tjhelete ya nnete e tsamayang.',
     'fill.feeUnknown': 'phesente e nyenyane',
     'fill.cardCheckUnknown': 'tjhelete e nyenyane',
 
@@ -648,7 +630,6 @@ export const msiziSt: MsiziLang = {
     'wallet.empty': 'Sepache sa hao ha se na letho hona jwale.',
     'wallet.pending': '{amount} e nngwe e sireleditswe mesebetsing eo o e etsang. E tla fihla ha o mong le o mong o netefatswa.',
     'wallet.howLands': 'Tefo e kena mona ha mohiri a netefatsa mosebetsi oo o o entseng.',
-    'wallet.test': 'Ditefo di ka mokgwa wa teko hajwale, kahoo ha ho tjhelete ya nnete e tsamaileng.',
 
     'pay.loading': 'Ditefo tsa hao di sa ntse di laisa. Mpotse hape kapelenyana, kapa o bule Nna, ebe Moputso wa ka.',
     'pay.error': 'Ha ke a kgona ho bala ditefo tsa hao hona jwale. Bula Nna, ebe Moputso wa ka, ho di bona.',

@@ -107,8 +107,7 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
     body:
       'I am Msizi — "umsizi" means helper. I answer questions about how Vuka works.\n'
       + 'Most of my answers are written and checked against how this app actually behaves. When a question is not covered, I use AI to answer from those same checked answers, and I mark those answers so you can tell. If I do not know something, I will say so rather than invent it.\n'
-      + 'I can read your own record back to you — your score, your tier, your jobs, your applications — because that is on your phone already. I cannot apply for jobs for you, hire anyone, or touch your banking details. Those stay your decision, always.\n'
-      + 'You can type to me or tap the microphone and talk.',
+      + 'I can read your own record back to you — your score, your tier, your jobs, your applications — because that is on your phone already. I cannot apply for jobs for you, hire anyone, or touch your banking details. Those stay your decision, always.',
     next: ['msizi-languages', 'my-score', 'find-work'],
   },
   {
@@ -118,8 +117,7 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
     keywords: ['language', 'isizulu', 'zulu', 'xhosa', 'isixhosa', 'sesotho', 'sotho', 'afrikaans', 'english', 'speak', 'translate'],
     body:
       'You can ask me questions in isiZulu, isiXhosa, Sesotho, Afrikaans or English, and I will understand common words in all of them.\n'
-      + 'I answer in the language the app is set to. My answers were translated with care, but not yet checked by a first-language speaker, so if something reads wrong, please tell us on the Language screen.\n'
-      + 'Talking out loud depends on your language and your phone. In English and Afrikaans I can listen to you on most phones. isiZulu, isiXhosa and Sesotho voices mostly do not exist yet on phones, so in those I may only be able to answer in writing. If yours cannot manage your language, I will tell you on the screen instead of quietly doing nothing.',
+      + 'I answer in the language the app is set to. If something reads wrong, please tell us on the Language screen.',
     next: ['change-language', 'who-is-msizi'],
   },
 
@@ -432,18 +430,17 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
   {
     id: 'how-payment-works',
     title: 'How you get paid',
-    asks: ['How do I get paid?', 'Does Vuka hold my money?', 'When do I get my money?'],
-    keywords: ['paid', 'payment', 'money', 'wages', 'cash', 'eft', 'salary', 'earn', 'bank', 'card', 'paystack', 'wallet', 'escrow'],
+    asks: ['How do I get paid?', 'Does Vuka hold my money?', 'When do I get my money?', 'Is this real money?'],
+    keywords: ['paid', 'payment', 'money', 'wages', 'cash', 'eft', 'salary', 'earn', 'bank', 'card', 'paystack', 'wallet', 'escrow', 'real money'],
     body:
       'You are paid straight into your bank account, through Paystack, the payment company Vuka uses. The money does not pass through Vuka\'s own account.\n'
       + '• Before an employer can hire anyone, they must add a card. Nothing is charged for the job then.\n'
       + '• When the employer confirms your finished job — or automatically, {autoReleaseHours} after you mark it done if they never answer — their card is charged and your full pay is sent to your bank account.\n'
       + '• Add your bank details under Me, then Get paid. If they are missing when a job is confirmed, your pay waits and is sent as soon as you add them.\n'
       + 'Under Me, then My pay, you can see what has been paid and anything still waiting.\n'
-      + 'If a payment fails or an employer does not pay you, report it. That is exactly what the safety report is for.\n'
-      + '{testModeNote}',
+      + 'If a payment fails or an employer does not pay you, report it. That is exactly what the safety report is for.',
     goto: { screen: 'me', labelKey: 'msizi.goto.me' },
-    next: ['funds-secured', 'wallet-withdraw', 'banking-details', 'test-mode'],
+    next: ['funds-secured', 'wallet-withdraw', 'banking-details'],
   },
   {
     id: 'funds-secured',
@@ -455,8 +452,7 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
       'Every employer must add a card before they can hire anyone, and the card is checked when they add it. So there is a way to pay you from the start.\n'
       + '• The card is charged when the job is confirmed — or automatically, {autoReleaseHours} after you mark it done, if the employer never answers. Staying silent does not stop it.\n'
       + '• A hire cannot be undone in the app, so an employer cannot cancel you out of a job to avoid paying.\n'
-      + 'What a card cannot promise is that the money is there on the day. If the charge fails, the employer is asked to pay, and you can see the payment on the job. If they still do not pay, report it.\n'
-      + '{testModeNote}',
+      + 'What a card cannot promise is that the money is there on the day. If the charge fails, the employer is asked to pay, and you can see the payment on the job. If they still do not pay, report it.',
     next: ['wallet-withdraw', 'confirm-work', 'report-someone'],
   },
   {
@@ -470,21 +466,9 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
       + '• Your bank details go under Me, then Get paid. Add them before your first job, so nothing has to wait.\n'
       + '• Me, then My pay, lists each job, what you were paid, and anything still waiting.\n'
       + 'Paystack sends the pay to your bank on its normal payout schedule, and your bank then shows it. If it has not arrived after a few working days, report it under Me.\n'
-      + 'Ask me "how much have I been paid" and I will read it to you.\n'
-      + '{testModeNote}',
+      + 'Ask me "how much have I been paid" and I will read it to you.',
     goto: { screen: 'me', labelKey: 'msizi.goto.me' },
     next: ['my-wallet', 'banking-details', 'how-payment-works'],
-  },
-  {
-    id: 'test-mode',
-    title: 'What test mode means',
-    asks: ['What is test mode?', 'Is this real money?', 'Why does it say test mode?'],
-    keywords: ['test mode', 'test', 'practice', 'real money', 'fake money', 'not real', 'pretend', 'test card'],
-    body:
-      'While Vuka is being tested, payments run in Paystack\'s test mode. Everything works the way it will for real — the card, the charge when a job is done, the pay to the worker\'s bank — but only test cards are accepted, and no real money moves.\n'
-      + 'So for now, agree with the other person how the pay will really be made, before the work starts. Everything else — your record, ratings, tiers and badges — is real and counts.\n'
-      + 'When real payments start, test mode disappears from these screens.',
-    next: ['how-payment-works', 'report-someone'],
   },
   {
     id: 'employer-fund-job',
@@ -499,10 +483,9 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
       + '• If the worker has not added bank details yet, the charge waits until they do.\n'
       + '• Withdrawing a job before anyone is hired costs nothing.\n'
       + 'A job someone is hired for cannot be cancelled in the app. Message the worker to sort it out, and report it under Me if something is wrong.\n'
-      + 'Vuka never sees your full card number; Paystack keeps it.\n'
-      + '{testModeNote}',
+      + 'Vuka never sees your full card number; Paystack keeps it.',
     goto: { screen: 'post', labelKey: 'msizi.goto.post' },
-    next: ['employer-confirm', 'employer-cost', 'test-mode'],
+    next: ['employer-confirm', 'employer-cost'],
   },
   {
     id: 'get-more-work',
@@ -627,8 +610,7 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
       'When a worker marks a job done you get a notification. Open it, confirm the work, and rate them out of five with a short review.\n'
       + 'Please do it promptly. For you it is a tap; for them it is the entry on their record that unlocks the next tier and the next kind of job.\n'
       + 'If you do not confirm within {autoReleaseHours}, the job is credited to the worker automatically, without a rating. Your review is the part that is lost, and that review is the most valuable thing you can give someone who is building a first work history.\n'
-      + 'Confirming also charges your card: the pay goes straight to the worker\'s bank, plus Vuka\'s {feePercent} fee.\n'
-      + '{testModeNote}',
+      + 'Confirming also charges your card: the pay goes straight to the worker\'s bank, plus Vuka\'s {feePercent} fee.',
     next: ['employer-fund-job', 'choose-worker'],
   },
   {
@@ -639,8 +621,7 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
     role: 'employer',
     body:
       'Posting a job and hiring are free. When a job is done, your card is charged the worker\'s pay plus a Vuka fee of {feePercent} of the pay. The worker gets the full pay; the fee is what keeps Vuka running.\n'
-      + 'The total you will pay is shown on the job before you hire.\n'
-      + '{testModeNote}',
+      + 'The total you will pay is shown on the job before you hire.',
     next: ['employer-fund-job', 'post-a-job'],
   },
 

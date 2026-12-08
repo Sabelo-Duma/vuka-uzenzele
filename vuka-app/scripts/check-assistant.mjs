@@ -124,8 +124,8 @@ try {
   const paidText = await paid.innerText();
   ok(/secured before the work starts/i.test(paidText),
     'the payment answer says the pay is secured before work starts', paidText.slice(0, 160));
-  ok(/test mode/i.test(paidText) && /no real money/i.test(paidText),
-    'the payment answer is explicit that it is test mode and no real money moves', paidText.slice(0, 400));
+  ok(!/test mode|no real money/i.test(paidText),
+    'the payment answer explains payment without calling it test mode', paidText.slice(0, 400));
 
   /* --- the wage it quotes is the one the server is serving --- */
   const config = await page.evaluate(async () => {

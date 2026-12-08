@@ -15,7 +15,7 @@ import { Avatar, Button, Card, Chip, EmptyState, Sheet, StarRating, Stars, TierB
 import { CardSkeletonGrid } from '../../components/cards';
 import { DetailHeader } from '../../components/bits';
 import { Icon } from '../../components/Icon';
-import { FundingChip, TestModeNote, gigTotal } from '../../components/Funding';
+import { FundingChip, gigTotal } from '../../components/Funding';
 import { AddCardSheet, CardPayPanel } from '../../components/CardPayments';
 import { useT } from '../../providers/LanguageProvider';
 import { useRichT } from './EmployerRail';
@@ -165,7 +165,6 @@ export function Applicants({ id }: { id: string }) {
               {gig.funding === 'released' && (
                 <p className="text-small text-dim leading-relaxed m-0">{hired ? t('employer.applicants.paidTo', { name: hired.worker.name.split(' ')[0] }) : t('employer.applicants.paidToWorker')}</p>
               )}
-              {gig.paymentsMode !== 'live' && <TestModeNote className="mt-3" />}
             </div>
           )}
           {gig.paymentsMode === 'card' && <CardPayPanel gig={gig} hired={hired} onAddCard={() => setAddCard(true)} />}

@@ -133,7 +133,7 @@ for (const role of ['worker', 'employer']) {
 
 const KNOWN_PLACEHOLDERS = new Set([
   'minWage', 'autoReleaseHours', 'tiers', 'categories', 'badges', 'hosting', 'youthUnemployment',
-  'feePercent', 'cardCheck', 'testModeNote',
+  'feePercent', 'cardCheck',
 ]);
 
 for (const e of KNOWLEDGE) {
@@ -168,15 +168,15 @@ for (const e of KNOWLEDGE) {
     'the confirmation window in an answer comes from live config', answer.body.slice(0, 160));
 }
 
-/* The fee and the card check come from the server too, and the test-mode
-   line goes away by itself once payments are live. */
+/* The fee and the card check come from the server too. Msizi never tells
+   anyone the app is in test mode, whichever Paystack key is set: people are
+   told how payment works, not how far along we are (2026-12-02). */
 {
   const odd = { ...worker, role: 'employer', payments: { card: true, live: false, feePercent: 13, cardCheck: 7 } };
   const answer = M.ask('when is my card charged', odd);
   ok(answer.body.includes('13%') && /R\s?7/.test(answer.body), 'the fee and card check in an answer come from live config', answer.body.slice(0, 200));
-  ok(/test mode/.test(answer.body), 'test mode is said while payments are in test mode');
-  const live = M.ask('when is my card charged', { ...odd, payments: { ...odd.payments, live: true } });
-  ok(!/test mode|\{testModeNote\}/.test(live.body) && !/\n\s*$/.test(live.body), 'and is gone, cleanly, once they are live', live.body.slice(-120));
+  ok(!/test mode|testModeNote|real money/i.test(answer.body) && !/\n\s*$/.test(answer.body), 'and never says test mode, even on a test key', answer.body.slice(-120));
+  for (const e of KNOWLEDGE) ok(!/test mode|practice run|no real money/i.test(e.body), `"${e.id}" does not say the app is in test mode`);
   const paid = M.ask('how much have I been paid', { ...worker, cardPay: { paid: 350, waiting: 0 } });
   ok(/350/.test(paid.body) && /bank/.test(paid.body), 'card mode: "how much have I been paid" reads the paid total', paid.body);
 }
@@ -263,8 +263,7 @@ const SHOULD_MATCH = [
   ['how long does withdrawal take', 'wallet-withdraw', worker],
   ['how much is in my wallet', 'my-wallet', worker],
   ['what is my balance', 'my-wallet', worker],
-  ['is this real money', 'test-mode', worker],
-  ['what is test mode', 'test-mode', worker],
+  ['is this real money', 'how-payment-works', worker],
   // Escrow, employer side
   ['how do i fund a job', 'employer-fund-job', employer],
   ['how do i secure the pay', 'employer-fund-job', employer],
@@ -523,7 +522,7 @@ ok(C.smallTalk('Sawubona, unjani?', 'zu', '', 'worker').body.startsWith('Sawubon
   const w = (wallet) => M.askById('my-wallet', { ...worker, payments: { ...worker.payments, card: false }, wallet })?.body ?? '';
   ok(/R180/.test(w({ balance: 180, pending: 0, mode: 'test' })), 'the wallet answer reads the balance', w({ balance: 180, pending: 0, mode: 'test' }));
   ok(/secured on jobs/.test(w({ balance: 0, pending: 90, mode: 'test' })), 'and what is secured on jobs in progress');
-  ok(/test mode/.test(w({ balance: 180, pending: 0, mode: 'test' })), 'and says it is test mode');
+  ok(!/test mode/.test(w({ balance: 180, pending: 0, mode: 'test' })), 'and never says it is test mode');
   ok(/loading/.test(w(undefined)) && !/R0/.test(w(undefined)), 'while loading it says so, and never invents R0');
   ok(/could not read/.test(w(null)), 'when it cannot be read it says so');
 }

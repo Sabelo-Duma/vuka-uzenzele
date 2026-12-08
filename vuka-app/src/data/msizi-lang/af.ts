@@ -36,8 +36,7 @@ export const msiziAf: MsiziLang = {
       body:
         'Ek is Msizi — “umsizi” beteken helper. Ek beantwoord vrae oor hoe Vuka werk.\n'
         + 'Die meeste van my antwoorde is geskryf en nagegaan teen hoe hierdie app regtig werk. Wanneer ’n vraag nie daardeur gedek word nie, gebruik ek KI om uit daardie selfde nagegaande antwoorde te antwoord, en ek merk daardie antwoorde sodat jy dit kan sien. As ek iets nie weet nie, sal ek dit sê eerder as om iets op te maak.\n'
-        + 'Ek kan jou eie rekord vir jou voorlees — jou telling, jou vlak, jou werke, jou aansoeke — want dit is reeds op jou foon. Ek kan nie vir jou aansoek doen nie, niemand aanstel nie, en nie aan jou bankbesonderhede raak nie. Dit bly altyd jou besluit.\n'
-        + 'Jy kan vir my tik of die mikrofoon tik en praat.',
+        + 'Ek kan jou eie rekord vir jou voorlees — jou telling, jou vlak, jou werke, jou aansoeke — want dit is reeds op jou foon. Ek kan nie vir jou aansoek doen nie, niemand aanstel nie, en nie aan jou bankbesonderhede raak nie. Dit bly altyd jou besluit.',
     },
     'msizi-languages': {
       title: 'Met Msizi in jou taal praat',
@@ -45,8 +44,7 @@ export const msiziAf: MsiziLang = {
       keywords: ['taal', 'tale', 'isizulu', 'isixhosa', 'sesotho', 'afrikaans', 'engels', 'praat', 'vertaal'],
       body:
         'Jy kan my vrae in isiZulu, isiXhosa, Sesotho, Afrikaans of Engels vra, en ek sal algemene woorde in almal verstaan.\n'
-        + 'Ek antwoord in die taal waarop die app gestel is. My antwoorde is met sorg vertaal, maar nog nie deur ’n moedertaalspreker nagegaan nie, so as iets verkeerd lees, sê asseblief vir ons op die Taal-skerm.\n'
-        + 'Hardop praat hang af van jou taal en jou foon. In Engels en Afrikaans kan ek op die meeste fone na jou luister. Stemme vir isiZulu, isiXhosa en Sesotho bestaan meestal nog nie op fone nie, so in daardie tale kan ek dalk net skriftelik antwoord. As joune nie jou taal kan hanteer nie, sal ek jou op die skerm sê eerder as om stilletjies niks te doen nie.',
+        + 'Ek antwoord in die taal waarop die app gestel is. As iets verkeerd lees, sê asseblief vir ons op die Taal-skerm.',
     },
     'how-to-start': {
       title: 'Om te begin',
@@ -285,15 +283,14 @@ export const msiziAf: MsiziLang = {
     'how-payment-works': {
       title: 'Hoe jy betaal word',
       asks: ['Hoe word ek betaal?', 'Hou Vuka my geld?', 'Wanneer kry ek my geld?', 'Hoe kry ek my pay?'],
-      keywords: ['betaal', 'betaling', 'geld', 'loon', 'kontant', 'salaris', 'verdien', 'bank', 'kaart', 'card', 'paystack', 'eft', 'wallet'],
+      keywords: ['betaal', 'betaling', 'geld', 'loon', 'kontant', 'salaris', 'verdien', 'bank', 'kaart', 'card', 'paystack', 'eft', 'wallet', 'regte geld', 'real money'],
       body:
         'Jy word reguit in jou bankrekening betaal, deur Paystack, die betalingsmaatskappy wat Vuka gebruik. Die geld gaan nie deur Vuka se eie rekening nie.\n'
         + '• Voordat ’n werkgewer iemand kan aanstel, moet hulle ’n kaart byvoeg. Niks word dan vir die werk gedebiteer nie.\n'
         + '• Wanneer die werkgewer jou voltooide werk bevestig — of outomaties, {autoReleaseHours} nadat jy dit as klaar gemerk het as hulle nooit antwoord nie — word hul kaart gedebiteer en jou volle betaling na jou bankrekening gestuur.\n'
         + '• Voeg jou bankbesonderhede by onder Ek, dan Kry betaal. As hulle ontbreek wanneer ’n werk bevestig word, wag jou betaling en word dit gestuur sodra jy hulle byvoeg.\n'
         + 'Onder Ek, dan My betaling, kan jy sien wat betaal is en enigiets wat nog wag.\n'
-        + 'As ’n betaling misluk of ’n werkgewer jou nie betaal nie, rapporteer dit. Dit is presies waarvoor die veiligheidsverslag is.\n'
-        + '{testModeNote}',
+        + 'As ’n betaling misluk of ’n werkgewer jou nie betaal nie, rapporteer dit. Dit is presies waarvoor die veiligheidsverslag is.',
     },
     'funds-secured': {
       title: 'Is die betaling gewaarborg?',
@@ -303,8 +300,7 @@ export const msiziAf: MsiziLang = {
         'Elke werkgewer moet ’n kaart byvoeg voordat hulle iemand kan aanstel, en die kaart word nagegaan wanneer hulle dit byvoeg. So is daar van die begin af ’n manier om jou te betaal.\n'
         + '• Die kaart word gedebiteer wanneer die werk bevestig word — of outomaties, {autoReleaseHours} nadat jy dit as klaar gemerk het, as die werkgewer nooit antwoord nie. Om stil te bly, keer dit nie.\n'
         + '• ’n Aanstelling kan nie in die app ongedaan gemaak word nie, so ’n werkgewer kan jou nie uit ’n werk kanselleer om te vermy om te betaal nie.\n'
-        + 'Wat ’n kaart nie kan belowe nie, is dat die geld op die dag daar is. As die debitering misluk, word die werkgewer gevra om te betaal, en jy kan die betaling op die werk sien. As hulle steeds nie betaal nie, rapporteer dit.\n'
-        + '{testModeNote}',
+        + 'Wat ’n kaart nie kan belowe nie, is dat die geld op die dag daar is. As die debitering misluk, word die werkgewer gevra om te betaal, en jy kan die betaling op die werk sien. As hulle steeds nie betaal nie, rapporteer dit.',
     },
     'wallet-withdraw': {
       title: 'Waarheen jou betaling gaan',
@@ -315,17 +311,7 @@ export const msiziAf: MsiziLang = {
         + '• Jou bankbesonderhede gaan onder Ek, dan Kry betaal. Voeg hulle by voor jou eerste werk, sodat niks hoef te wag nie.\n'
         + '• Ek, dan My betaling, lys elke werk, wat jy betaal is, en enigiets wat nog wag.\n'
         + 'Paystack stuur die betaling na jou bank volgens sy gewone uitbetalingskedule, en jou bank wys dit dan. As dit ná ’n paar werksdae nog nie aangekom het nie, rapporteer dit onder Ek.\n'
-        + 'Vra my “hoeveel is al aan my betaal” en ek sal dit vir jou voorlees.\n'
-        + '{testModeNote}',
-    },
-    'test-mode': {
-      title: 'Wat toetsmodus beteken',
-      asks: ['Wat is toetsmodus?', 'Is dit regte geld?', 'Hoekom sê dit toetsmodus?', 'Wat is test mode?'],
-      keywords: ['toetsmodus', 'toets', 'oefen', 'regte geld', 'vals geld', 'nie eg', 'toetskaart', 'test mode', 'test card'],
-      body:
-        'Terwyl Vuka getoets word, loop betalings in Paystack se toetsmodus. Alles werk soos dit regtig sal werk — die kaart, die debitering wanneer ’n werk klaar is, die betaling na die werker se bank — maar net toetskaarte word aanvaar, en geen regte geld beweeg nie.\n'
-        + 'Spreek dus vir nou met die ander persoon af hoe die betaling regtig gemaak sal word, voordat die werk begin. Alles anders — jou rekord, graderings, vlakke en kentekens — is eg en tel.\n'
-        + 'Wanneer regte betalings begin, verdwyn toetsmodus van hierdie skerms.',
+        + 'Vra my “hoeveel is al aan my betaal” en ek sal dit vir jou voorlees.',
     },
     'employer-fund-job': {
       title: 'Vir ’n werk betaal',
@@ -338,8 +324,7 @@ export const msiziAf: MsiziLang = {
         + '• As die werker nog nie bankbesonderhede bygevoeg het nie, wag die debitering totdat hulle dit doen.\n'
         + '• Om ’n werk te onttrek voordat iemand aangestel is, kos niks.\n'
         + '’n Werk waarvoor iemand aangestel is, kan nie in die app gekanselleer word nie. Stuur die werker ’n boodskap om dit uit te sorteer, en rapporteer dit onder Ek as iets verkeerd is.\n'
-        + 'Vuka sien nooit jou volle kaartnommer nie; Paystack hou dit.\n'
-        + '{testModeNote}',
+        + 'Vuka sien nooit jou volle kaartnommer nie; Paystack hou dit.',
     },
     'get-more-work': {
       title: 'Meer werk kry',
@@ -430,8 +415,7 @@ export const msiziAf: MsiziLang = {
         'Wanneer ’n werker ’n werk as klaar merk, kry jy ’n kennisgewing. Maak dit oop, bevestig die werk, en gradeer hulle uit vyf met ’n kort resensie.\n'
         + 'Doen dit asseblief vinnig. Vir jou is dit ’n tik; vir hulle is dit die inskrywing op hul rekord wat die volgende vlak en die volgende soort werk ontsluit.\n'
         + 'As jy nie binne {autoReleaseHours} bevestig nie, word die werk outomaties aan die werker toegeken, sonder ’n gradering. Jou resensie is die deel wat verlore gaan, en daardie resensie is die waardevolste ding wat jy kan gee aan iemand wat ’n eerste werkgeskiedenis bou.\n'
-        + 'Om te bevestig, debiteer ook jou kaart: die betaling gaan reguit na die werker se bank, plus Vuka se fooi van {feePercent}.\n'
-        + '{testModeNote}',
+        + 'Om te bevestig, debiteer ook jou kaart: die betaling gaan reguit na die werker se bank, plus Vuka se fooi van {feePercent}.',
     },
     'employer-cost': {
       title: 'Wat dit ’n werkgewer kos',
@@ -439,8 +423,7 @@ export const msiziAf: MsiziLang = {
       keywords: ['koste', 'fooi', 'kommissie', 'heffing', 'gratis', 'prys', 'werkgewer', 'persentasie', 'fee'],
       body:
         'Om ’n werk te plaas en om aan te stel is gratis. Wanneer ’n werk klaar is, word jou kaart gedebiteer vir die werker se betaling plus ’n Vuka-fooi van {feePercent} van die betaling. Die werker kry die volle betaling; die fooi is wat Vuka aan die gang hou.\n'
-        + 'Die totaal wat jy sal betaal, word op die werk gewys voordat jy aanstel.\n'
-        + '{testModeNote}',
+        + 'Die totaal wat jy sal betaal, word op die werk gewys voordat jy aanstel.',
     },
     'is-it-safe': {
       title: 'Veilig bly',
@@ -561,7 +544,6 @@ export const msiziAf: MsiziLang = {
     'fill.days_one': '{count} dag',
     'fill.days_other': '{count} dae',
     'fill.listSep': ', ',
-    'fill.testMode': 'Betalings is vir nou in toetsmodus: net toetskaarte werk, en geen regte geld beweeg nog nie.',
     'fill.feeUnknown': '’n klein persentasie',
     'fill.cardCheckUnknown': '’n klein bedrag',
 
@@ -608,7 +590,6 @@ export const msiziAf: MsiziLang = {
     'wallet.empty': 'Jou beursie is nou leeg.',
     'wallet.pending': 'Nog {amount} is verseker op werk wat jy doen. Dit kom aan wanneer elkeen bevestig is.',
     'wallet.howLands': 'Betaling kom hier aan wanneer ’n werkgewer ’n werk bevestig wat jy gedoen het.',
-    'wallet.test': 'Betalings is vir nou in toetsmodus, so geen regte geld het nog geskuif nie.',
 
     'pay.loading': 'Jou betalings laai nog. Vra my weer oor ’n oomblik, of maak Ek oop, dan My betaling.',
     'pay.error': 'Ek kon nie nou jou betalings lees nie. Maak Ek oop, dan My betaling, om hulle te sien.',

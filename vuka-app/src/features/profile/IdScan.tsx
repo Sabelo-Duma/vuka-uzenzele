@@ -505,9 +505,6 @@ export function IdScan({ onClose, onDone }: { onClose: () => void; onDone: () =>
             <p className="m-0 text-body text-dim leading-relaxed max-w-sm">
               {t('profile.scan.sentBody')}
             </p>
-            <p className="m-0 rounded-2xl border border-line bg-info-soft px-3.5 py-2.5 text-small text-ink leading-snug max-w-sm">
-              <b>{t('profile.scan.homeAffairsLabel')}</b> {t('profile.scan.homeAffairsBody')}
-            </p>
             <Button block onClick={onDone}>{t('action.done')}</Button>
           </div>
         )}

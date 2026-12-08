@@ -5,8 +5,6 @@ import { useApp } from '../../store/appStore';
 import type { CategoryId } from '../../types';
 import { Button } from '../../components/ui';
 import { FairMeter } from '../../components/bits';
-import { TestModeNote } from '../../components/Funding';
-import { PaystackTestNote } from '../../components/CardPayments';
 import { isCardMode, usePaymentsConfig } from '../../lib/payments';
 import { money } from '../../lib/format';
 import { Icon } from '../../components/Icon';
@@ -193,7 +191,6 @@ export function PostJob() {
       <div className="rounded-2xl border border-line bg-surface p-4 mb-3.5 text-small text-ink leading-relaxed">
         <b>{t('employer.post.cardTitle')}</b><br />
         {t('employer.post.cardBody', { fee: payConfig.feePercent })}
-        <PaystackTestNote mode={payConfig.mode} className="mt-3" />
       </div>
       ) : (
       <div className="rounded-2xl border border-line bg-surface p-4 mb-3.5">
@@ -205,7 +202,6 @@ export function PostJob() {
             {!fundNow && <><br /><span className="text-dim">{t('employer.post.addLater')}</span></>}
           </span>
         </label>
-        <TestModeNote className="mt-3" />
       </div>
       )}
 

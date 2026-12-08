@@ -208,13 +208,15 @@ const msiziAllowed = (u) => {
   return !!msiziOwnerId && u.id === msiziOwnerId;
 };
 
-/* Msizi is for everyone, text and voice (opened to all 2026-11-29).
-   Kill switches, no deploy needed: VUKA_MSIZI_PUBLIC=0 takes all of Msizi
-   back to the owner; VUKA_MSIZI_VOICE_PUBLIC=0 takes only the voice back.
-   The natural voice and the transcriber keep their own daily caps; past them
-   the phone's own voice reads, and the person is asked to type. */
+/* Msizi's text is for everyone (opened 2026-11-29). Its voice is the owner's
+   only, unless VUKA_MSIZI_VOICE_PUBLIC=1: the natural voice is free for about
+   a hundred clips a day, so most answers fell back to the phone's own voice,
+   and people heard a robot (closed to the public 2026-12-02). Reopen it once
+   a natural voice can read every answer. VUKA_MSIZI_PUBLIC=0 takes all of
+   Msizi back to the owner. With voice off, the app shows no speaker and no
+   microphone. */
 const MSIZI_PUBLIC = process.env.VUKA_MSIZI_PUBLIC !== '0';
-const MSIZI_VOICE_PUBLIC = MSIZI_PUBLIC && process.env.VUKA_MSIZI_VOICE_PUBLIC !== '0';
+const MSIZI_VOICE_PUBLIC = MSIZI_PUBLIC && process.env.VUKA_MSIZI_VOICE_PUBLIC === '1';
 const msiziTextAllowed = (u) => !!u && (MSIZI_PUBLIC || msiziAllowed(u));
 const msiziVoiceAllowed = (u) => !!u && (MSIZI_VOICE_PUBLIC || msiziAllowed(u));
 
@@ -2430,7 +2432,7 @@ setInterval(() => { refreshMsiziOwner().catch((e) => captureError(e, 'msizi:owne
 async function requireMsiziText(req, res, next) {
   try {
     const u = await userById(req.user.id);
-    if (!msiziTextAllowed(u)) return res.status(403).json({ error: 'Msizi is not available yet.', reason: 'msizi_off' });
+    if (!msiziTextAllowed(u)) return res.status(403).json({ error: 'Msizi is not available on this account.', reason: 'msizi_off' });
     req.msiziOwner = msiziAllowed(u);
     next();
   } catch (e) { next(e); }
@@ -2440,7 +2442,7 @@ async function requireMsiziText(req, res, next) {
 async function requireMsizi(req, res, next) {
   try {
     const u = await userById(req.user.id);
-    if (!msiziVoiceAllowed(u)) return res.status(403).json({ error: 'Msizi is not available yet.', reason: 'msizi_off' });
+    if (!msiziVoiceAllowed(u)) return res.status(403).json({ error: 'Msizi is not available on this account.', reason: 'msizi_off' });
     next();
   } catch (e) { next(e); }
 }
