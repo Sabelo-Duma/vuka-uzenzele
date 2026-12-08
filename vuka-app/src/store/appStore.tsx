@@ -23,6 +23,8 @@ export type Screen =
 export interface Nav { screen: Screen; id?: string; }
 
 type Status = 'booting' | 'anon' | 'authed';
+/** One list the app loads after sign-in: a name for the error log, and the fetch that lands it. */
+type LoadPart = [name: string, run: () => Promise<void>];
 
 export interface AppState {
   status: Status;
@@ -254,43 +256,51 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const stateRef = useRef(state);
   stateRef.current = state;
 
-  const loadWorkerData = useCallback(async () => {
+  /* Each list loads and lands on its own. They used to go through one
+     Promise.all, so a single list the server refused (every time, for that
+     account) threw away the six that loaded and put up "We couldn't load your
+     latest data. Check your connection" on every sign-in — with a working
+     connection, and a Retry that could never succeed (reported 2026-12-02). */
+  const workerParts = useCallback((): LoadPart[] => {
     const near = stateRef.current.coords;
-    const [gigs, formalJobs, applications, formalApps, myJobs, invitations, prefs] = await Promise.all([
-      api.listGigs(near), api.listFormal(near), api.listApplications(), api.listFormalApplications(),
-      api.listMyJobs(), api.listInvitations(), api.getPreferences(),
-    ]);
-    dispatch({ type: 'GIGS', gigs });
-    dispatch({ type: 'FORMAL', formalJobs });
-    dispatch({ type: 'APPLIED', ids: applications.map((a) => a.gigId) });
-    dispatch({ type: 'APPLIED_FORMAL', ids: formalApps.map((a) => a.jobId) });
-    dispatch({ type: 'MY_JOBS', jobs: myJobs });
-    dispatch({ type: 'INVITATIONS', invitations });
-    dispatch({ type: 'PREFS', prefs });
+    return [
+      ['gigs', async () => dispatch({ type: 'GIGS', gigs: await api.listGigs(near) })],
+      ['formal', async () => dispatch({ type: 'FORMAL', formalJobs: await api.listFormal(near) })],
+      ['applications', async () => dispatch({ type: 'APPLIED', ids: (await api.listApplications()).map((a) => a.gigId) })],
+      ['formalApplications', async () => dispatch({ type: 'APPLIED_FORMAL', ids: (await api.listFormalApplications()).map((a) => a.jobId) })],
+      ['myJobs', async () => dispatch({ type: 'MY_JOBS', jobs: await api.listMyJobs() })],
+      ['invitations', async () => dispatch({ type: 'INVITATIONS', invitations: await api.listInvitations() })],
+      ['prefs', async () => dispatch({ type: 'PREFS', prefs: await api.getPreferences() })],
+    ];
   }, []);
 
-  const loadEmployerData = useCallback(async () => {
-    const [talent, formalJobs, prefs] = await Promise.all([api.listTalent(), api.listFormal(stateRef.current.coords), api.getPreferences()]);
-    dispatch({ type: 'TALENT', talent: talent.map(toTalentWorker) });
-    dispatch({ type: 'FORMAL', formalJobs });
-    dispatch({ type: 'PREFS', prefs });
-  }, []);
+  const employerParts = useCallback((): LoadPart[] => [
+    ['talent', async () => dispatch({ type: 'TALENT', talent: (await api.listTalent()).map(toTalentWorker) })],
+    ['formal', async () => dispatch({ type: 'FORMAL', formalJobs: await api.listFormal(stateRef.current.coords) })],
+    ['prefs', async () => dispatch({ type: 'PREFS', prefs: await api.getPreferences() })],
+  ], []);
 
   // Load the signed-in user's data. A failure here is a DATA problem (flaky
-  // network, a single 500) — NOT an auth problem — so we surface a retryable
-  // error and never throw, so callers can't mistake it for a bad session.
+  // network, a single 500) — NOT an auth problem — so it never throws, so
+  // callers can't mistake it for a bad session. The banner is for when the
+  // app really has nothing new to show: every list failed, which is what a
+  // dropped connection or a server that is down looks like. One list failing
+  // is reported to the server's error log for us to fix, not to the person,
+  // who can do nothing about it.
   const loadFor = useCallback(async (role: Role) => {
     dispatch({ type: 'DATA_LOADING', loading: true });
-    try {
-      if (role === 'worker') await loadWorkerData();
-      else await loadEmployerData();
-      dispatch({ type: 'ERROR', error: null });
-    } catch {
-      dispatch({ type: 'ERROR', error: tr('common.store.loadFailed') });
-    } finally {
-      dispatch({ type: 'DATA_LOADING', loading: false });
+    const parts = role === 'worker' ? workerParts() : employerParts();
+    const results = await Promise.allSettled(parts.map(([, run]) => run()));
+    const failed = results.flatMap((r, i) => (r.status === 'rejected' ? [{ part: parts[i][0], err: r.reason }] : []));
+    dispatch({ type: 'ERROR', error: failed.length === parts.length ? tr('common.store.loadFailed') : null });
+    if (failed.length && failed.length < parts.length) {
+      for (const { part, err } of failed) {
+        console.warn(`Couldn't load ${part}`, err);
+        api.reportLoadFailure(part, err instanceof ApiError ? err.status : -1, err instanceof Error ? err.message : String(err));
+      }
     }
-  }, [loadWorkerData, loadEmployerData]);
+    dispatch({ type: 'DATA_LOADING', loading: false });
+  }, [workerParts, employerParts]);
 
   const establish = useCallback(async (result: AuthResult) => {
     const user = result.user;
